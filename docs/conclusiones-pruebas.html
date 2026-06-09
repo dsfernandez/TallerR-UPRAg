@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="D. S. Fernández del Viso" />
+
+<meta name="date" content="2026-06-09" />
+
+<title>Conclusiones sobre Resultados de Pre- y Post-pruebas</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Taller R Webbook</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Conclusiones sobre Resultados de Pre- y
+Post-pruebas</h1>
+<h4 class="author">D. S. Fernández del Viso</h4>
+<h4 class="date">2026-06-09</h4>
+
+</div>
+
+
+<div id="resultados-de-la-pre--y-post-prueba-discusión-y-conclusiones"
+class="section level3">
+<h3>Resultados de la Pre- y Post-prueba: Discusión y Conclusiones</h3>
+<p>El documento presenta un análisis y síntesis de los resultados
+obtenidos en la pre- y post-prueba realizadas en el taller de análisis
+de datos con R Studio. A continuación, se resumen los hallazgos más
+relevantes y se presentan recomendaciones específicas para futuros
+talleres.</p>
+<hr />
+</div>
+<div id="desempeño-general" class="section level3">
+<h3><strong>1. Desempeño General</strong></h3>
+<ul>
+<li><strong>Pre-prueba:</strong> Los resultados iniciales muestran que
+los participantes tenían un conocimiento limitado sobre los temas
+evaluados, con un alto porcentaje de respuestas incorrectas o
+insuficientes en casi todos los ítems.</li>
+<li><strong>Post-prueba:</strong> Se observa una mejora significativa en
+la mayoría de los temas, lo que indica que los participantes adquirieron
+conocimientos importantes durante el taller. Sin embargo, en algunos
+casos, persisten áreas de confusión o aprendizaje incompleto.</li>
+</ul>
+<hr />
+</div>
+<div id="análisis-por-ítems-y-recomendaciones" class="section level3">
+<h3><strong>2. Análisis por Ítems y Recomendaciones</strong></h3>
+<div id="item-1-qué-es-r-studio-y-para-qué-se-utiliza"
+class="section level4">
+<h4><strong>ITEM 1: ¿Qué es R Studio y para qué se
+utiliza?</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 71% respondió correctamente.</li>
+<li>Post-prueba: 54% respondió correctamente, pero aumentaron las
+respuestas incorrectas relacionadas con categorías irrelevantes (e.g.,
+diseño gráfico).</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Incluir una introducción más clara y enfocada sobre qué es R Studio
+y su propósito, evitando conceptos que puedan generar confusión.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-2-componentes-principales-de-la-interfaz-de-r-studio"
+class="section level4">
+<h4><strong>ITEM 2: Componentes principales de la interfaz de R
+Studio</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: Todas las respuestas fueron insuficientes.</li>
+<li>Post-prueba: Mejoras significativas, con un 14% de respuestas buenas
+y 19% aceptables.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Realizar una demostración práctica más detallada de la interfaz de R
+Studio, destacando los componentes clave y sus funciones
+específicas.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-3-tipos-de-datos-en-r" class="section level4">
+<h4><strong>ITEM 3: Tipos de datos en R</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: Solo 5% de respuestas parcialmente aceptables.</li>
+<li>Post-prueba: 30% de respuestas buenas y 30% parcialmente
+aceptables.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Reforzar los conceptos básicos de los tipos de datos en R,
+utilizando ejemplos prácticos y ejercicios interactivos.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-4-comandos-para-verificar-tipos-de-datos"
+class="section level4">
+<h4><strong>ITEM 4: Comandos para verificar tipos de datos</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 15% de respuestas correctas.</li>
+<li>Post-prueba: 60% de respuestas correctas, pero persiste cierta
+confusión con comandos inexistentes.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Dedicar tiempo a explicar los comandos válidos como
+<code>typeof()</code>, <code>class()</code> y <code>str()</code>,
+diferenciándolos de comandos incorrectos.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-5-cargar-un-archivo-csv" class="section level4">
+<h4><strong>ITEM 5: Cargar un archivo CSV</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: Solo 11% de respuestas correctas.</li>
+<li>Post-prueba: 95% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Este tema se dominó bien en el post-prueba. Mantener la práctica
+actual y reforzar la diferencia entre cargar CSVs y otros formatos como
+Excel.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-6-propósito-de-las-estadísticas-descriptivas"
+class="section level4">
+<h4><strong>ITEM 6: Propósito de las estadísticas
+descriptivas</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 35% de respuestas buenas.</li>
+<li>Post-prueba: 30% de respuestas buenas, pero aumentaron las
+respuestas incorrectas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Aclarar la diferencia entre estadísticas descriptivas e
+inferenciales, enfatizando el propósito central de resumir y describir
+datos.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-7-función-para-calcular-el-promedio"
+class="section level4">
+<h4><strong>ITEM 7: Función para calcular el promedio</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 20% de respuestas correctas.</li>
+<li>Post-prueba: 100% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Este tema fue completamente dominado. No requiere cambios
+significativos.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-8-gráfico-adecuado-para-dos-variables-numéricas"
+class="section level4">
+<h4><strong>ITEM 8: Gráfico adecuado para dos variables
+numéricas</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 50% de respuestas correctas.</li>
+<li>Post-prueba: Solo 25% de respuestas correctas, con un aumento
+significativo en respuestas incorrectas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Reforzar el propósito del gráfico de dispersión y su diferencia con
+histogramas y diagramas de barras, utilizando ejemplos visuales.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-9-variables-necesarias-para-un-histograma"
+class="section level4">
+<h4><strong>ITEM 9: Variables necesarias para un
+histograma</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 0% de respuestas correctas.</li>
+<li>Post-prueba: 40% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Aclarar que un histograma requiere solo una variable numérica,
+utilizando ejercicios prácticos para reforzar el concepto.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-10-función-para-gráficos-de-barras"
+class="section level4">
+<h4><strong>ITEM 10: Función para gráficos de barras</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 58% de respuestas correctas.</li>
+<li>Post-prueba: 75% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Destacar las diferencias entre funciones como
+<code>barplot()</code>, <code>hist()</code> y <code>boxplot()</code>
+para evitar confusiones.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-11-código-para-gráficos-de-dispersión"
+class="section level4">
+<h4><strong>ITEM 11: Código para gráficos de dispersión</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 0% de respuestas correctas.</li>
+<li>Post-prueba: 15% de respuestas correctas, pero 65% incorrectas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Introducir ejercicios prácticos que utilicen tanto
+<code>plot()</code> como <code>ggplot2</code> para crear gráficos de
+dispersión, explicando la sintaxis paso a paso.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-12-prueba-de-hipótesis-estadística"
+class="section level4">
+<h4><strong>ITEM 12: Prueba de hipótesis estadística</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 90% de respuestas parcialmente correctas.</li>
+<li>Post-prueba: 85% de respuestas parcialmente correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Profundizar en el concepto de pruebas de hipótesis, explicando
+claramente la hipótesis nula, alternativa y el uso del valor p.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-13-prueba-para-comparar-3-o-más-medias"
+class="section level4">
+<h4><strong>ITEM 13: Prueba para comparar 3 o más medias</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 30% de respuestas correctas.</li>
+<li>Post-prueba: 90% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Este tema mostró una mejora significativa. Mantener la práctica
+actual.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-14-relación-causa-efecto" class="section level4">
+<h4><strong>ITEM 14: Relación causa-efecto</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 25% de respuestas correctas.</li>
+<li>Post-prueba: 60% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Aclarar que el análisis de regresión es la prueba adecuada para
+relaciones causa-efecto, diferenciándola de pruebas como chi-cuadrado y
+ANOVA.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-15-comparación-de-dos-medias" class="section level4">
+<h4><strong>ITEM 15: Comparación de dos medias</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 25% de respuestas correctas.</li>
+<li>Post-prueba: 65% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Reforzar el uso de la prueba t y sus aplicaciones específicas.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-16-asociación-entre-variables-categóricas"
+class="section level4">
+<h4><strong>ITEM 16: Asociación entre variables
+categóricas</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 20% de respuestas correctas.</li>
+<li>Post-prueba: 40% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Explicar con mayor claridad el uso de la prueba chi-cuadrado,
+utilizando ejemplos prácticos.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-17-valor-p" class="section level4">
+<h4><strong>ITEM 17: Valor p</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 15% de respuestas correctas.</li>
+<li>Post-prueba: 40% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Profundizar en la definición y uso del valor p, utilizando ejemplos
+prácticos para ilustrar su interpretación.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+<div id="item-18-pasos-para-un-proyecto-de-análisis-de-datos"
+class="section level4">
+<h4><strong>ITEM 18: Pasos para un proyecto de análisis de
+datos</strong></h4>
+<ul>
+<li><strong>Resultados:</strong>
+<ul>
+<li>Pre-prueba: 5% de respuestas correctas.</li>
+<li>Post-prueba: 50% de respuestas correctas.</li>
+</ul></li>
+<li><strong>Recomendación:</strong>
+<ul>
+<li>Reforzar el flujo de trabajo de análisis de datos, desde la
+definición del objetivo hasta la interpretación de resultados.</li>
+</ul></li>
+</ul>
+<hr />
+</div>
+</div>
+<div id="conclusiones-generales" class="section level3">
+<h3><strong>Conclusiones Generales</strong></h3>
+<ul>
+<li>Los resultados muestran que el taller fue efectivo en mejorar el
+conocimiento de los participantes, especialmente en temas relacionados
+con funciones básicas de R y pruebas estadísticas.</li>
+<li>Persisten áreas de confusión en conceptos más avanzados, como
+gráficos de dispersión, hipótesis estadísticas y pruebas
+específicas.</li>
+</ul>
+<hr />
+</div>
+<div id="recomendaciones-generales-para-futuros-talleres"
+class="section level3">
+<h3><strong>Recomendaciones Generales para Futuros
+Talleres</strong></h3>
+<ol style="list-style-type: decimal">
+<li><strong>Refuerzo de conceptos básicos:</strong>
+<ul>
+<li>Dedicar más tiempo a temas fundamentales como tipos de datos,
+gráficos y comandos básicos.</li>
+</ul></li>
+<li><strong>Prácticas interactivas:</strong>
+<ul>
+<li>Incorporar ejercicios prácticos y proyectos pequeños para aplicar
+los conceptos aprendidos.</li>
+</ul></li>
+<li><strong>Materiales de apoyo:</strong>
+<ul>
+<li>Proveer guías y resúmenes con ejemplos claros y explicaciones
+detalladas.</li>
+</ul></li>
+<li><strong>Evaluación continua:</strong>
+<ul>
+<li>Implementar evaluaciones intermedias para identificar áreas de
+confusión y abordarlas antes de la post-prueba.</li>
+</ul></li>
+<li><strong>Grupos pequeños:</strong>
+<ul>
+<li>Dividir a los participantes en grupos pequeños para actividades
+prácticas, con un enfoque personalizado en sus dudas.</li>
+</ul></li>
+</ol>
+<p>Estas estrategias ayudarán a consolidar el aprendizaje y garantizar
+una mejor comprensión de los temas clave en futuros talleres.</p>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

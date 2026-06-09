@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="D. S. Fernández del Viso" />
+
+<meta name="date" content="2026-06-09" />
+
+<title>Manejo de Datos, Estadísticas Descriptivas y Visualización en R</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Taller R Webbook</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Manejo de Datos, Estadísticas Descriptivas
+y Visualización en R</h1>
+<h4 class="author">D. S. Fernández del Viso</h4>
+<h4 class="date">2026-06-09</h4>
+
+</div>
+
+
+<div id="cargar-datos-en-r" class="section level3">
+<h3>Cargar Datos en R</h3>
+<p>En R, puedes cargar datos desde archivos externos como .csv, .txt,
+.xls o .xlsx. Para cargar un archivo .csv, puedes usar la función
+<code>read.csv()</code> o <code>read.csv2()</code>.</p>
+<p>Vamos a cargar los datos de tres archivos que utilizaremos en este
+documento:</p>
+<ol style="list-style-type: decimal">
+<li><code>diabetes.csv</code>: Datos de una población de mujeres de la
+etnia Pima en Arizona.</li>
+</ol>
+<pre class="r"><code># Cargar datos desde archivo .csv
+diabetes &lt;- read.csv(&quot;diabetes.csv&quot;)
+head(diabetes)</code></pre>
+<pre><code>##   Pregnancies Glucose BloodPressure SkinThickness Insulin  BMI
+## 1           6     148            72            35       0 33.6
+## 2           1      85            66            29       0 26.6
+## 3           8     183            64             0       0 23.3
+## 4           1      89            66            23      94 28.1
+## 5           0     137            40            35     168 43.1
+## 6           5     116            74             0       0 25.6
+##   DiabetesPedigreeFunction Age Outcome
+## 1                    0.627  50       1
+## 2                    0.351  31       0
+## 3                    0.672  32       1
+## 4                    0.167  21       0
+## 5                    2.288  33       1
+## 6                    0.201  30       0</code></pre>
+<ol start="2" style="list-style-type: decimal">
+<li><code>calcio-ratas.csv</code>: Datos de un estudio sobre el efecto
+de estrógenos sobre el calcio plasmático en ratas.</li>
+</ol>
+<pre class="r"><code># Cargar datos desde archivo .csv
+calcio_ratas &lt;- read.csv(&quot;calcio-ratas.csv&quot;)
+# Corregir el nombre de la primera columna, alterado por caracteres BOM
+names(calcio_ratas)[1] &lt;- &quot;caplasma&quot;
+head(calcio_ratas)</code></pre>
+<pre><code>##   caplasma hormona   sexo
+## 1     16.3      no hembra
+## 2     20.4      no hembra
+## 3     12.4      no hembra
+## 4     15.8      no hembra
+## 5      9.5      no hembra
+## 6     15.3      no  macho</code></pre>
+<ol start="3" style="list-style-type: decimal">
+<li><code>melocactus.xlsx</code>: Datos de un estudio sobre una
+población de <em>Melocactus intortus</em> en Guánica, Puerto Rico.</li>
+</ol>
+<pre class="r"><code># Cargar datos desde archivo .xlsx
+library(readxl)
+melocactus &lt;- read_excel(&quot;melocactus.xlsx&quot;, sheet = &quot;2019&quot;)
+head(melocactus)</code></pre>
+<pre><code>## # A tibble: 6 x 7
+##   grupo planta_id azimuto distancia altura_planta long_inflo estado
+##   &lt;chr&gt;     &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;         &lt;dbl&gt;      &lt;dbl&gt; &lt;chr&gt; 
+## 1 N             1      35      6.22            51         17 E     
+## 2 N             2      35      6.22            24         10 X     
+## 3 N             3      35      6.22             3          0 E     
+## 4 N             4      25      6.67            20         20 X     
+## 5 N             5      25      4.53            36          9 S     
+## 6 N             6      24      4.53             8          0 E</code></pre>
+</div>
+<div id="manejo-del-archivo-diabetes.csv" class="section level3">
+<h3>Manejo del archivo <code>diabetes.csv</code></h3>
+<p>Utilizaremos el paquete <code>tidyverse</code> para limpiar,
+seleccionar, filtrar y transformar los datos del archivo
+<code>diabetes.csv</code>. Permite el uso de funciones como
+<code>select()</code>, <code>filter()</code>, <code>mutate()</code>,
+<code>rename()</code>, entre otras y la concatenación de operaciones con
+el operador <code>%&gt;%</code>.</p>
+<div id="cambio-de-nombres-de-columnas" class="section level4">
+<h4>Cambio de nombres de columnas</h4>
+<pre class="r"><code>library(tidyverse)
+
+# Cambiar nombres de columnas
+diabetes1 &lt;- diabetes %&gt;%
+  rename(
+    edad = Age,
+    embarazos = Pregnancies,
+    glucosa = Glucose,
+    presion = BloodPressure,
+    pliegues = SkinThickness,
+    insulina = Insulin,
+    imc = BMI,
+    gen_diabetes = DiabetesPedigreeFunction,
+    edad_diagnostico = Age,
+    diabetes = Outcome
+  )
+
+head(diabetes1)</code></pre>
+<pre><code>##   embarazos glucosa presion pliegues insulina  imc gen_diabetes
+## 1         6     148      72       35        0 33.6        0.627
+## 2         1      85      66       29        0 26.6        0.351
+## 3         8     183      64        0        0 23.3        0.672
+## 4         1      89      66       23       94 28.1        0.167
+## 5         0     137      40       35      168 43.1        2.288
+## 6         5     116      74        0        0 25.6        0.201
+##   edad_diagnostico diabetes
+## 1               50        1
+## 2               31        0
+## 3               32        1
+## 4               21        0
+## 5               33        1
+## 6               30        0</code></pre>
+</div>
+<div id="seleccionar-columnas" class="section level4">
+<h4>Seleccionar columnas</h4>
+<p>Vamos a seleccionar las columnas que tengan información sobre
+glucosa, insulina, pedigree de diabetes y diagnóstico.</p>
+<pre class="r"><code># Seleccionar columnas
+diabetes2 &lt;- diabetes1 %&gt;%
+  select(glucosa, insulina, gen_diabetes, diabetes)
+
+head(diabetes2)</code></pre>
+<pre><code>##   glucosa insulina gen_diabetes diabetes
+## 1     148        0        0.627        1
+## 2      85        0        0.351        0
+## 3     183        0        0.672        1
+## 4      89       94        0.167        0
+## 5     137      168        2.288        1
+## 6     116        0        0.201        0</code></pre>
+<div
+id="ejercicio-selecciona-las-variables-físicas-edad-presión-imc-y-el-diagnóstico-de-diabetes."
+class="section level5">
+<h5>Ejercicio: selecciona las variables físicas (edad, presión, imc) y
+el diagnóstico de diabetes.</h5>
+</div>
+</div>
+<div id="filtrar-datos" class="section level4">
+<h4>Filtrar datos</h4>
+<p>Vamos a crear dos nuevos conjuntos de datos: uno de las
+diagnosticadas con diabetes y otro de las no diagnosticadas.</p>
+<pre class="r"><code># Filtrar datos de acuerdo al diagnóstico de diabetes
+diabetes_diagnosticadas &lt;- diabetes1 %&gt;%
+  filter(diabetes == 1)
+
+diabetes_no_diagnosticadas &lt;- diabetes1 %&gt;%
+  filter(diabetes == 0)
+
+# guardar en archivos .csv sin numero de fila
+write.csv(diabetes_diagnosticadas, &quot;diabetes_diagnosticadas.csv&quot;, row.names = FALSE)
+write.csv(diabetes_no_diagnosticadas, &quot;diabetes_no_diagnosticadas.csv&quot;, row.names = FALSE)</code></pre>
+<div
+id="ejercicio-filtra-los-datos-de-las-mujeres-con-más-de-30-años-y-guarda-en-un-archivo-.csv-sin-número-de-fila."
+class="section level5">
+<h5>Ejercicio: filtra los datos de las mujeres con más de 30 años y
+guarda en un archivo .csv sin número de fila.</h5>
+</div>
+</div>
+<div id="crear-nueva-variable" class="section level4">
+<h4>Crear nueva variable</h4>
+<p>Vamos a crear la variable índice glucosa/insulina.</p>
+<pre class="r"><code># Crear nueva variable sin tomar en cuenta valores de insulina y glucosa iguales a 0
+diabetes3 &lt;- diabetes1 %&gt;%
+  filter(insulina != 0 &amp; glucosa != 0) %&gt;%
+  mutate(indice_gi = glucosa / insulina)
+
+head(diabetes3)</code></pre>
+<pre><code>##   embarazos glucosa presion pliegues insulina  imc gen_diabetes
+## 1         1      89      66       23       94 28.1        0.167
+## 2         0     137      40       35      168 43.1        2.288
+## 3         3      78      50       32       88 31.0        0.248
+## 4         2     197      70       45      543 30.5        0.158
+## 5         1     189      60       23      846 30.1        0.398
+## 6         5     166      72       19      175 25.8        0.587
+##   edad_diagnostico diabetes indice_gi
+## 1               21        0 0.9468085
+## 2               33        1 0.8154762
+## 3               26        1 0.8863636
+## 4               53        1 0.3627993
+## 5               59        1 0.2234043
+## 6               51        1 0.9485714</code></pre>
+</div>
+<div
+id="ejercicio-crea-una-nueva-variable-con-el-índice-imcpresión.-filtra-los-datos-para-que-no-tengan-valores-de-presión-o-imc-iguales-a-0."
+class="section level4">
+<h4>Ejercicio: crea una nueva variable con el índice imc/presión. Filtra
+los datos para que no tengan valores de presión o imc iguales a 0.</h4>
+</div>
+</div>
+<div id="estadísticas-descriptivas-de-diabetes.csv"
+class="section level3">
+<h3>Estadísticas descriptivas de <code>diabetes.csv</code></h3>
+<div id="estadísticas-por-grupos" class="section level4">
+<h4>Estadísticas por grupos</h4>
+<p>Vamos a calcular las estadísticas descriptivas - media y desviación
+estándar - de las variables glucosa e insulina agrupadas por el
+diagnóstico de diabetes. En cada caso vamos a filtrar los datos que sean
+ceros.</p>
+<pre class="r"><code># Estadísticas descriptivas de glucosa e insulina por diagnóstico de diabetes
+estadisticas_diabetes &lt;- diabetes1 %&gt;%
+  filter(glucosa != 0 &amp; insulina != 0) %&gt;%
+  group_by(diabetes) %&gt;%
+  summarise(
+    media_glucosa = mean(glucosa),
+    desviacion_glucosa = sd(glucosa),
+    media_insulina = mean(insulina),
+    desviacion_insulina = round(sd(insulina),1)
+  )
+estadisticas_diabetes</code></pre>
+<pre><code>## # A tibble: 2 x 5
+##   diabetes media_glucosa desviacion_glucosa media_insulina desviacion_insulina
+##      &lt;int&gt;         &lt;dbl&gt;              &lt;dbl&gt;          &lt;dbl&gt;               &lt;dbl&gt;
+## 1        0          111.               24.6           131.                102.
+## 2        1          145.               29.8           207.                133.</code></pre>
+<p>Vamos a crear una tabla <code>gt</code> con los resultados</p>
+<pre class="r"><code># tabla con gt cambiando los nombres
+library(gt)
+
+estadisticas_diabetes %&gt;%
+  gt() %&gt;%
+  tab_header(
+    title = &quot;Tabla 1.  Estadísticas de Glucosa e Insulina por Diagnóstico de Diabetes. Datos de mujeres de la etnia Pima en Arizona&quot;
+  ) %&gt;%
+  cols_label(
+    diabetes = &quot;Diagnóstico&quot;,
+    media_glucosa = &quot;Media Glucosa&quot;,
+    desviacion_glucosa = &quot;D. E. Glucosa&quot;,
+    media_insulina = &quot;Media Insulina&quot;,
+    desviacion_insulina = &quot;D. E. Insulina&quot;
+  )</code></pre>
+<div id="dgkqgewdjl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dgkqgewdjl table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#dgkqgewdjl thead, #dgkqgewdjl tbody, #dgkqgewdjl tfoot, #dgkqgewdjl tr, #dgkqgewdjl td, #dgkqgewdjl th {
+  border-style: none;
+}
+
+#dgkqgewdjl p {
+  margin: 0;
+  padding: 0;
+}
+
+#dgkqgewdjl .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#dgkqgewdjl .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#dgkqgewdjl .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#dgkqgewdjl .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#dgkqgewdjl .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#dgkqgewdjl .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#dgkqgewdjl .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#dgkqgewdjl .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#dgkqgewdjl .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#dgkqgewdjl .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#dgkqgewdjl .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#dgkqgewdjl .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#dgkqgewdjl .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#dgkqgewdjl .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#dgkqgewdjl .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dgkqgewdjl .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#dgkqgewdjl .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#dgkqgewdjl .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#dgkqgewdjl .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dgkqgewdjl .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#dgkqgewdjl .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dgkqgewdjl .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#dgkqgewdjl .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dgkqgewdjl .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#dgkqgewdjl .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dgkqgewdjl .gt_left {
+  text-align: left;
+}
+
+#dgkqgewdjl .gt_center {
+  text-align: center;
+}
+
+#dgkqgewdjl .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#dgkqgewdjl .gt_font_normal {
+  font-weight: normal;
+}
+
+#dgkqgewdjl .gt_font_bold {
+  font-weight: bold;
+}
+
+#dgkqgewdjl .gt_font_italic {
+  font-style: italic;
+}
+
+#dgkqgewdjl .gt_super {
+  font-size: 65%;
+}
+
+#dgkqgewdjl .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#dgkqgewdjl .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#dgkqgewdjl .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#dgkqgewdjl .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#dgkqgewdjl .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#dgkqgewdjl .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#dgkqgewdjl .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#dgkqgewdjl .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#dgkqgewdjl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_heading">
+      <td colspan="5" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Tabla 1.  Estad&lt;U+00ED&gt;sticas de Glucosa e Insulina por Diagn&lt;U+00F3&gt;stico de Diabetes. Datos de mujeres de la etnia Pima en Arizona</td>
+    </tr>
+    
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="diabetes">Diagn&lt;U+00F3&gt;stico</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="media_glucosa">Media Glucosa</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="desviacion_glucosa">D. E. Glucosa</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="media_insulina">Media Insulina</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="desviacion_insulina">D. E. Insulina</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="diabetes" class="gt_row gt_right">0</td>
+<td headers="media_glucosa" class="gt_row gt_right">111.4563</td>
+<td headers="desviacion_glucosa" class="gt_row gt_right">24.59840</td>
+<td headers="media_insulina" class="gt_row gt_right">130.6958</td>
+<td headers="desviacion_insulina" class="gt_row gt_right">102.5</td></tr>
+    <tr><td headers="diabetes" class="gt_row gt_right">1</td>
+<td headers="media_glucosa" class="gt_row gt_right">145.1923</td>
+<td headers="desviacion_glucosa" class="gt_row gt_right">29.83939</td>
+<td headers="media_insulina" class="gt_row gt_right">206.8462</td>
+<td headers="desviacion_insulina" class="gt_row gt_right">132.7</td></tr>
+  </tbody>
+  
+</table>
+</div>
+<div
+id="ejercicio-calcula-las-estadísticas-descriptivas-de-las-variables-físicas-edad-presión-imc-por-diagnóstico-de-diabetes.-filtra-los-datos-para-que-no-tengan-valores-de-presión-o-imc-iguales-a-0."
+class="section level5">
+<h5>Ejercicio: calcula las estadísticas descriptivas de las variables
+físicas (edad, presión, imc) por diagnóstico de diabetes. Filtra los
+datos para que no tengan valores de presión o imc iguales a 0.</h5>
+</div>
+<div
+id="ejercicio-redondea-los-valores-a-una-cifra-decimal-y-vuelve-a-crear-las-tablas-con-gt."
+class="section level5">
+<h5>Ejercicio: redondea los valores a una cifra decimal y vuelve a crear
+las tablas con <code>gt</code>.</h5>
+<hr />
+</div>
+</div>
+</div>
+<div id="estadísticas-descriptivas-en-calcio-ratas.csv"
+class="section level3">
+<h3>Estadísticas descriptivas en <code>calcio-ratas.csv</code></h3>
+<p>Vamos a crear una tabla agrupando por hormona y sexo y calculando la
+media y desviación estándar del calcio plasmático.</p>
+<pre class="r"><code># Estadísticas descriptivas de calcio plasmático por hormona y sexo
+estadisticas_calcio &lt;- calcio_ratas %&gt;%
+  group_by(hormona, sexo) %&gt;%
+  summarise(
+    media_calcio = mean(caplasma),
+    desviacion_calcio = sd(caplasma)
+) %&gt;%
+  ungroup()</code></pre>
+<pre><code>## `summarise()` has grouped output by &#39;hormona&#39;. You can override using the
+## `.groups` argument.</code></pre>
+<pre class="r"><code>estadisticas_calcio</code></pre>
+<pre><code>## # A tibble: 4 x 4
+##   hormona sexo   media_calcio desviacion_calcio
+##   &lt;chr&gt;   &lt;chr&gt;         &lt;dbl&gt;             &lt;dbl&gt;
+## 1 no      hembra         14.9              4.14
+## 2 no      macho          12.1              4.25
+## 3 si      hembra         32.5              4.67
+## 4 si      macho          27.8              4.29</code></pre>
+<p>Crear una tabla <code>gt</code> con los resultados</p>
+<pre class="r"><code># tabla con gt cambiando los nombres
+estadisticas_calcio %&gt;%
+  gt() %&gt;%
+  tab_header(
+    title = &quot;Tabla 2.  Estadísticas de Calcio Plasmático por Hormona y Sexo. Datos de un estudio sobre el efecto de estrógenos sobre el calcio plasmático en ratas&quot;
+  ) %&gt;%
+  cols_label(
+    sexo = &quot;Sexo&quot;,
+    hormona = &quot;Hormona&quot;,
+    media_calcio = &quot;Media Calcio&quot;,
+    desviacion_calcio = &quot;D. E. Calcio&quot;
+  )</code></pre>
+<div id="yrpgxfzujs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yrpgxfzujs table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#yrpgxfzujs thead, #yrpgxfzujs tbody, #yrpgxfzujs tfoot, #yrpgxfzujs tr, #yrpgxfzujs td, #yrpgxfzujs th {
+  border-style: none;
+}
+
+#yrpgxfzujs p {
+  margin: 0;
+  padding: 0;
+}
+
+#yrpgxfzujs .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#yrpgxfzujs .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#yrpgxfzujs .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#yrpgxfzujs .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#yrpgxfzujs .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#yrpgxfzujs .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#yrpgxfzujs .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#yrpgxfzujs .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#yrpgxfzujs .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#yrpgxfzujs .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#yrpgxfzujs .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#yrpgxfzujs .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#yrpgxfzujs .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#yrpgxfzujs .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#yrpgxfzujs .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yrpgxfzujs .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#yrpgxfzujs .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#yrpgxfzujs .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#yrpgxfzujs .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yrpgxfzujs .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#yrpgxfzujs .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yrpgxfzujs .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#yrpgxfzujs .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yrpgxfzujs .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#yrpgxfzujs .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yrpgxfzujs .gt_left {
+  text-align: left;
+}
+
+#yrpgxfzujs .gt_center {
+  text-align: center;
+}
+
+#yrpgxfzujs .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#yrpgxfzujs .gt_font_normal {
+  font-weight: normal;
+}
+
+#yrpgxfzujs .gt_font_bold {
+  font-weight: bold;
+}
+
+#yrpgxfzujs .gt_font_italic {
+  font-style: italic;
+}
+
+#yrpgxfzujs .gt_super {
+  font-size: 65%;
+}
+
+#yrpgxfzujs .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#yrpgxfzujs .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#yrpgxfzujs .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#yrpgxfzujs .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#yrpgxfzujs .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#yrpgxfzujs .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#yrpgxfzujs .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#yrpgxfzujs .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#yrpgxfzujs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_heading">
+      <td colspan="4" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Tabla 2.  Estad&lt;U+00ED&gt;sticas de Calcio Plasm&lt;U+00E1&gt;tico por Hormona y Sexo. Datos de un estudio sobre el efecto de estr&lt;U+00F3&gt;genos sobre el calcio plasm&lt;U+00E1&gt;tico en ratas</td>
+    </tr>
+    
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="hormona">Hormona</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="sexo">Sexo</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="media_calcio">Media Calcio</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="desviacion_calcio">D. E. Calcio</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="hormona" class="gt_row gt_left">no</td>
+<td headers="sexo" class="gt_row gt_left">hembra</td>
+<td headers="media_calcio" class="gt_row gt_right">14.88</td>
+<td headers="desviacion_calcio" class="gt_row gt_right">4.136061</td></tr>
+    <tr><td headers="hormona" class="gt_row gt_left">no</td>
+<td headers="sexo" class="gt_row gt_left">macho</td>
+<td headers="media_calcio" class="gt_row gt_right">12.12</td>
+<td headers="desviacion_calcio" class="gt_row gt_right">4.247588</td></tr>
+    <tr><td headers="hormona" class="gt_row gt_left">si</td>
+<td headers="sexo" class="gt_row gt_left">hembra</td>
+<td headers="media_calcio" class="gt_row gt_right">32.52</td>
+<td headers="desviacion_calcio" class="gt_row gt_right">4.670867</td></tr>
+    <tr><td headers="hormona" class="gt_row gt_left">si</td>
+<td headers="sexo" class="gt_row gt_left">macho</td>
+<td headers="media_calcio" class="gt_row gt_right">27.78</td>
+<td headers="desviacion_calcio" class="gt_row gt_right">4.287423</td></tr>
+  </tbody>
+  
+</table>
+</div>
+<div
+id="ejercicio-calcula-el-error-estándar-de-la-media-y-vuelve-a-crear-la-tabla-con-gt.-la-fórmula-para-el-error-estándar-de-la-media-es-sdcaplasma-sqrtn."
+class="section level5">
+<h5>Ejercicio: calcula el error estándar de la media y vuelve a crear la
+tabla con <code>gt</code>. La fórmula para el error estándar de la media
+es <code>sd(caplasma) / sqrt(n())</code>.</h5>
+</div>
+</div>
+<div id="manejo-de-datos-en-melocactus.xlsx" class="section level3">
+<h3>Manejo de datos en <code>melocactus.xlsx</code></h3>
+<div id="creación-de-nuevas-variables" class="section level4">
+<h4>Creación de nuevas variables</h4>
+<p>Vamos a crear las variables coordX y coordY a partir de la variables
+azimuto y distancia, utilizando las fórmulas:</p>
+<ul>
+<li>coordX = distancia * sin(azimuto)</li>
+<li>coordY = distancia * cos(azimuto)</li>
+</ul>
+<p>El azimuto está en grados, por lo que debemos convertirlo a radianes
+mediante la fórmula:</p>
+<ul>
+<li>radianes = grados * pi / 180</li>
+</ul>
+<p>También vamos a sumar 100 a las coordenadas para que no sean
+negativas.</p>
+<pre class="r"><code># Crear nuevas variables coordX y coordY
+melocactus1 &lt;- melocactus %&gt;%
+  mutate(
+    radianes = azimuto * pi / 180,
+    coordX = distancia * sin(radianes) + 100,
+    coordY = distancia * cos(radianes) + 100
+  )
+
+head(melocactus1)</code></pre>
+<pre><code>## # A tibble: 6 x 10
+##   grupo planta_id azimuto distancia altura_planta long_inflo estado radianes
+##   &lt;chr&gt;     &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;         &lt;dbl&gt;      &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;
+## 1 N             1      35      6.22            51         17 E         0.611
+## 2 N             2      35      6.22            24         10 X         0.611
+## 3 N             3      35      6.22             3          0 E         0.611
+## 4 N             4      25      6.67            20         20 X         0.436
+## 5 N             5      25      4.53            36          9 S         0.436
+## 6 N             6      24      4.53             8          0 E         0.419
+## # i 2 more variables: coordX &lt;dbl&gt;, coordY &lt;dbl&gt;</code></pre>
+</div>
+<div id="filtrar-datos-1" class="section level4">
+<h4>Filtrar datos</h4>
+<p>Vamos a filtrar los datos para que solo incluyan las plantas que
+tienen inflorescencia con longitud mayor que 0.</p>
+<pre class="r"><code># Filtrar datos para inflorescencias con longitud mayor que 0
+melocactus2 &lt;- melocactus1 %&gt;%
+  filter(long_inflo &gt; 0)
+
+head(melocactus2)</code></pre>
+<pre><code>## # A tibble: 6 x 10
+##   grupo planta_id azimuto distancia altura_planta long_inflo estado radianes
+##   &lt;chr&gt;     &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;         &lt;dbl&gt;      &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;
+## 1 N             1      35      6.22            51         17 E         0.611
+## 2 N             2      35      6.22            24         10 X         0.611
+## 3 N             4      25      6.67            20         20 X         0.436
+## 4 N             5      25      4.53            36          9 S         0.436
+## 5 N             9     343      6.54            47         11 E         5.99 
+## 6 N            12     344      1.34             6          1 X         6.00 
+## # i 2 more variables: coordX &lt;dbl&gt;, coordY &lt;dbl&gt;</code></pre>
+</div>
+<div
+id="ejercicio-filtrar-los-datos-para-tener-solo-las-plantas-sanas-s."
+class="section level4">
+<h4>Ejercicio: filtrar los datos para tener solo las plantas sanas
+(S).</h4>
+</div>
+</div>
+<div id="estadísticas-descriptivas-en-melocactus.xlsx"
+class="section level3">
+<h3>Estadísticas descriptivas en <code>melocactus.xlsx</code></h3>
+<p>Obtener las proporciones de plantas sanas (S), enfermas (E) y muertas
+(X) en la población.</p>
+<pre class="r"><code># Estadísticas descriptivas de estado de las plantas
+estadisticas_melocactus &lt;- melocactus1 %&gt;%
+  group_by(estado) %&gt;%
+  summarise(
+    prop = n() / nrow(melocactus1)
+  ) %&gt;%
+  ungroup()
+estadisticas_melocactus</code></pre>
+<pre><code>## # A tibble: 3 x 2
+##   estado  prop
+##   &lt;chr&gt;  &lt;dbl&gt;
+## 1 E      0.256
+## 2 S      0.52 
+## 3 X      0.224</code></pre>
+<pre class="r"><code># cambiar nombres de estado
+estadisticas_melocactus &lt;- estadisticas_melocactus %&gt;%
+  mutate(
+    estado = case_when(
+      estado == &quot;E&quot; ~ &quot;Enfermas&quot;,
+      estado == &quot;S&quot; ~ &quot;Sanas&quot;,
+      estado == &quot;X&quot; ~ &quot;Muertas&quot;
+    )
+  )</code></pre>
+<p>Crear una tabla <code>gt</code> con los resultados</p>
+<pre class="r"><code># tabla con gt cambiando los nombres
+estadisticas_melocactus %&gt;%
+  gt() %&gt;%
+  tab_header(
+    title = &quot;Tabla 3.  Proporción de Plantas Sanas, Enfermas y Muertas. Datos de un estudio sobre una población de *Melocactus intortus* en Guánica, Puerto Rico&quot;
+  ) %&gt;%
+  cols_label(
+    estado = &quot;Estado&quot;,
+    prop = &quot;Proporción&quot;
+  )</code></pre>
+<div id="xobtslaybz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xobtslaybz table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#xobtslaybz thead, #xobtslaybz tbody, #xobtslaybz tfoot, #xobtslaybz tr, #xobtslaybz td, #xobtslaybz th {
+  border-style: none;
+}
+
+#xobtslaybz p {
+  margin: 0;
+  padding: 0;
+}
+
+#xobtslaybz .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#xobtslaybz .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#xobtslaybz .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#xobtslaybz .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#xobtslaybz .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#xobtslaybz .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#xobtslaybz .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#xobtslaybz .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#xobtslaybz .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#xobtslaybz .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#xobtslaybz .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#xobtslaybz .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#xobtslaybz .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#xobtslaybz .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#xobtslaybz .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xobtslaybz .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#xobtslaybz .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#xobtslaybz .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#xobtslaybz .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xobtslaybz .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#xobtslaybz .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xobtslaybz .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#xobtslaybz .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xobtslaybz .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xobtslaybz .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xobtslaybz .gt_left {
+  text-align: left;
+}
+
+#xobtslaybz .gt_center {
+  text-align: center;
+}
+
+#xobtslaybz .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#xobtslaybz .gt_font_normal {
+  font-weight: normal;
+}
+
+#xobtslaybz .gt_font_bold {
+  font-weight: bold;
+}
+
+#xobtslaybz .gt_font_italic {
+  font-style: italic;
+}
+
+#xobtslaybz .gt_super {
+  font-size: 65%;
+}
+
+#xobtslaybz .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#xobtslaybz .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#xobtslaybz .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#xobtslaybz .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#xobtslaybz .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#xobtslaybz .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#xobtslaybz .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#xobtslaybz .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#xobtslaybz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_heading">
+      <td colspan="2" class="gt_heading gt_title gt_font_normal gt_bottom_border" style>Tabla 3.  Proporci&lt;U+00F3&gt;n de Plantas Sanas, Enfermas y Muertas. Datos de un estudio sobre una poblaci&lt;U+00F3&gt;n de *Melocactus intortus* en Gu&lt;U+00E1&gt;nica, Puerto Rico</td>
+    </tr>
+    
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="estado">Estado</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="prop">Proporci&lt;U+00F3&gt;n</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="estado" class="gt_row gt_left">Enfermas</td>
+<td headers="prop" class="gt_row gt_right">0.256</td></tr>
+    <tr><td headers="estado" class="gt_row gt_left">Sanas</td>
+<td headers="prop" class="gt_row gt_right">0.520</td></tr>
+    <tr><td headers="estado" class="gt_row gt_left">Muertas</td>
+<td headers="prop" class="gt_row gt_right">0.224</td></tr>
+  </tbody>
+  
+</table>
+</div>
+<div id="ejercicio-usar-table-para-contar-las-plantas-por-estado."
+class="section level5">
+<h5>Ejercicio: usar <code>table()</code> para contar las plantas por
+estado.</h5>
+</div>
+</div>
+<div id="visualización-de-datos-de-diabetes.csv" class="section level3">
+<h3>Visualización de Datos de <code>diabetes.csv</code></h3>
+<div id="histogramas" class="section level4">
+<h4>Histogramas</h4>
+<p>Vamos a crear un histograma para las variables glucosa e insulina.
+Usaremos el paquete <code>ggplot2</code> para crear gráficos. El archivo
+que usaremos es <code>diabetes3</code> que está filtrado para valores de
+cero.</p>
+</div>
+<div id="histograma-de-glucosa" class="section level4">
+<h4>Histograma de glucosa</h4>
+<pre class="r"><code># Histograma de glucosa
+library(ggplot2)
+
+hist_gluco &lt;- ggplot(diabetes3, aes(x = glucosa)) +
+  geom_histogram(fill = &quot;skyblue&quot;, color = &quot;black&quot;, bins = 20) +
+  labs(
+    x = &quot;Glucosa&quot;,
+    y = &quot;Frecuencia&quot;
+  )
+hist_gluco</code></pre>
+<p><img src="manejo-datos_files/figure-html/unnamed-chunk-16-1.png" width="672" /></p>
+<p><strong>Figura 1.</strong> Histograma de glucosa. Datos de mujeres de
+la etnia Pima en Arizona.</p>
+</div>
+<div id="histograma-de-insulina" class="section level4">
+<h4>Histograma de insulina</h4>
+<pre class="r"><code># Histograma de insulina
+hist_insulina &lt;- ggplot(diabetes3, aes(x = insulina)) +
+  geom_histogram(fill = &quot;lightgreen&quot;, color = &quot;black&quot;, bins = 20) +
+  labs(
+    x = &quot;Insulina&quot;,
+    y = &quot;Frecuencia&quot;
+  )
+hist_insulina</code></pre>
+<p><img src="manejo-datos_files/figure-html/unnamed-chunk-17-1.png" width="672" /></p>
+<p><strong>Figura 2.</strong> Histograma de insulina. Datos de mujeres
+de la etnia Pima en Arizona.</p>
+<div
+id="ejercicio-crea-un-histograma-de-la-variable-índice-glucosainsulina."
+class="section level5">
+<h5>Ejercicio: crea un histograma de la variable índice
+glucosa/insulina.</h5>
+</div>
+</div>
+</div>
+<div id="gráfico-de-dispersión" class="section level3">
+<h3>Gráfico de dispersión</h3>
+<p>Vamos a crear un gráfico de dispersión para las variables glucosa e
+insulina.</p>
+<pre class="r"><code># Gráfico de dispersión de glucosa e insulina
+scatter_gluco_insulina &lt;- ggplot(diabetes3, aes(x = glucosa, y = insulina)) +
+  geom_point(color = &quot;darkred&quot;) +
+  labs(
+    x = &quot;Glucosa&quot;,
+    y = &quot;Insulina&quot;
+  )
+scatter_gluco_insulina</code></pre>
+<p><img src="manejo-datos_files/figure-html/unnamed-chunk-18-1.png" width="672" /></p>
+<p><strong>Figura 3.</strong> Gráfico de Dispersión de Glucosa e
+Insulina. Datos de mujeres de la etnia Pima en Arizona.</p>
+<div
+id="ejercicio-crea-un-gráfico-de-dispersión-para-las-variables-índice-glucosainsulina."
+class="section level5">
+<h5>Ejercicio: crea un gráfico de dispersión para las variables índice
+glucosa/insulina.</h5>
+</div>
+</div>
+<div id="visualización-de-datos-de-calcio-ratas.csv"
+class="section level3">
+<h3>Visualización de Datos de <code>calcio-ratas.csv</code></h3>
+<div id="gráfica-de-barras-separadas" class="section level4">
+<h4>Gráfica de barras separadas</h4>
+<p>Vamos a crear una gráfica de barras separadas para el calcio
+plasmático por hormona y sexo. Incluiremos el error estándar de la
+media.</p>
+<pre class="r"><code># Gráfica de barras separadas de calcio plasmático por hormona y sexo usando los datos de calcio-ratas.csv
+bar_calcio &lt;- ggplot(estadisticas_calcio, aes(x = hormona, y = media_calcio, fill = sexo)) +
+  geom_bar(stat = &quot;identity&quot;, position = &quot;dodge&quot;) +
+  geom_errorbar(aes(ymin = media_calcio - desviacion_calcio, ymax = media_calcio + desviacion_calcio), width = 0.2, position = position_dodge(0.9)) +
+  labs(
+    x = &quot;Hormona&quot;,
+    y = &quot;Media Calcio&quot;
+  ) +
+  scale_fill_manual(values = c(&quot;darkblue&quot;, &quot;darkred&quot;))
+
+bar_calcio</code></pre>
+<p><img src="manejo-datos_files/figure-html/unnamed-chunk-19-1.png" width="672" /></p>
+<p><strong>Figura 4.</strong> Gráfica de Barras de Calcio Plasmático por
+Hormona y Sexo. Datos de un estudio sobre el efecto de estrógenos sobre
+el calcio plasmático en ratas.</p>
+</div>
+<div id="gráfica-de-cajas" class="section level4">
+<h4>Gráfica de cajas</h4>
+<p>Vamos a crear una gráfica de cajas para el calcio plasmático por
+hormona y sexo.</p>
+<pre class="r"><code># Gráfica de cajas de calcio plasmático por hormona y sexo
+box_calcio &lt;- ggplot(calcio_ratas, aes(x = hormona, y = caplasma, fill = sexo)) +
+  geom_boxplot() +
+  labs(
+    x = &quot;Hormona&quot;,
+    y = &quot;Calcio Plasmático&quot;
+  ) +
+  scale_fill_manual(values = c(&quot;lightblue&quot;, &quot;orange&quot;))
+
+box_calcio</code></pre>
+<p><img src="manejo-datos_files/figure-html/unnamed-chunk-20-1.png" width="672" /></p>
+<p><strong>Figura 5.</strong> Gráfica de Cajas de Calcio Plasmático por
+Hormona y Sexo. Datos de un estudio sobre el efecto de estrógenos sobre
+el calcio plasmático en ratas.</p>
+</div>
+</div>
+<div id="visualización-de-datos-de-melocactus.xlsx"
+class="section level3">
+<h3>Visualización de Datos de <code>melocactus.xlsx</code></h3>
+<div id="mapa-de-ubicación-de-plantas" class="section level4">
+<h4>Mapa de ubicación de plantas</h4>
+<p>Vamos a crear un mapa de ubicación de las plantas de <em>Melocactus
+intortus</em> en Guánica, Puerto Rico.</p>
+<pre class="r"><code>melo = ggplot(melocactus1, aes(coordX, coordY, color = estado, size = altura_planta)) +
+  geom_point()
+melo</code></pre>
+<p><img src="manejo-datos_files/figure-html/unnamed-chunk-21-1.png" width="672" /></p>
+<p><strong>Figura 6.</strong> Mapa de Ubicación de Plantas de
+<em>Melocactus intortus</em> en Guánica, Puerto Rico. Incluye
+información sobre el estado de las plantas y la altura de las
+plantas.</p>
+</div>
+<div id="gráfico-de-dispersión-1" class="section level4">
+<h4>Gráfico de dispersión</h4>
+<p>Vamos a crear un gráfico de dispersión para la altura de las plantas
+y la longitud de la inflorescencia.</p>
+<pre class="r"><code>scatter_altura_inflo &lt;- ggplot(melocactus2, aes(x = altura_planta, y = long_inflo, color = estado)) +
+  geom_point() +
+  labs(
+    title = &quot;Gráfico de Dispersión de Altura de Plantas y Longitud de Inflorescencia&quot;,
+    x = &quot;Altura de Planta&quot;,
+    y = &quot;Longitud de Inflorescencia&quot;
+  ) +
+  scale_color_manual(values = c(&quot;darkgreen&quot;, &quot;darkblue&quot;, &quot;darkred&quot;))
+
+scatter_altura_inflo</code></pre>
+<p><img src="manejo-datos_files/figure-html/unnamed-chunk-22-1.png" width="672" /></p>
+<p><strong>Figura 8.</strong> Gráfico de Dispersión de Altura de Plantas
+y Longitud de Inflorescencia. Datos de un estudio sobre una población de
+<em>Melocactus intortus</em> en Guánica, Puerto Rico.</p>
+</div>
+</div>
+<div id="gráfica-de-barras-de-altura-promedio-por-estado"
+class="section level3">
+<h3>Gráfica de barras de altura promedio por estado</h3>
+<p>Vamos a crear una gráfica de barras para la altura promedio de las
+plantas por estado y su error estándar.</p>
+<pre class="r"><code># Gráfica de barras de altura promedio por estado
+bar_altura &lt;- ggplot(melocactus2, aes(x = estado, y = altura_planta, fill = estado)) +
+  geom_bar(stat = &quot;summary&quot;, fun = &quot;mean&quot;, position = &quot;dodge&quot;) +
+  geom_errorbar(stat = &quot;summary&quot;, fun.data = &quot;mean_se&quot;, position = position_dodge(0.9)) +
+  labs(
+    x = &quot;Estado&quot;,
+    y = &quot;Altura Promedio&quot;
+  ) +
+  scale_fill_manual(values = c(&quot;darkgreen&quot;, &quot;darkblue&quot;, &quot;darkred&quot;))
+
+bar_altura</code></pre>
+<p><img src="manejo-datos_files/figure-html/unnamed-chunk-23-1.png" width="672" /></p>
+<p><strong>Figura 9.</strong> Gráfica de Barras de Altura Promedio por
+Estado. Datos de un estudio sobre una población de <em>Melocactus
+intortus</em> en Guánica, Puerto Rico.</p>
+<div
+id="ejercicio-crea-una-gráfica-de-barras-de-la-longitud-promedio-de-la-inflorescencia-por-estado-y-su-error-estándar."
+class="section level5">
+<h5>Ejercicio: crea una gráfica de barras de la longitud promedio de la
+inflorescencia por estado y su error estándar.</h5>
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

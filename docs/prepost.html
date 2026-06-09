@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="D. S. Fernández del Viso" />
+
+<meta name="date" content="2026-06-09" />
+
+<title>Pre-Post Pruebas</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Taller R Webbook</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Pre-Post Pruebas</h1>
+<h4 class="author">D. S. Fernández del Viso</h4>
+<h4 class="date">2026-06-09</h4>
+
+</div>
+
+
+<div id="análisis-de-pre--y-post-prueba" class="section level2">
+<h2>Análisis de pre- y post-prueba</h2>
+<div id="item-1.-qué-es-r-studio-y-para-qué-se-utiliza"
+class="section level3">
+<h3>ITEM 1. ¿Qué es R Studio y para qué se utiliza?</h3>
+<div id="pre-prueba" class="section level4">
+<h4>Pre-prueba</h4>
+<p><strong>Clasificación y frecuencias:</strong>.</p>
+<ol style="list-style-type: decimal">
+<li>Una plataforma para análisis de datos y programación en R
+<ul>
+<li>Frecuencia: <strong>15</strong></li>
+</ul></li>
+<li>Una plataforma para análisis de datos y programación en Python
+<ul>
+<li>Frecuencia: <strong>4</strong></li>
+</ul></li>
+<li>Un editor de texto básico para códigos
+<ul>
+<li>Frecuencia: <strong>2</strong></li>
+</ul></li>
+</ol>
+</div>
+<div id="post-prueba" class="section level4">
+<h4>Post-prueba</h4>
+<p>Aquí tienes la clasificación de las categorías y las frecuencias
+calculadas:</p>
+<p><strong>Clasificación y frecuencias:</strong>.</p>
+<ol style="list-style-type: decimal">
+<li>Una plataforma para análisis de datos y programación en R
+<ul>
+<li>Frecuencia: <strong>14</strong></li>
+</ul></li>
+<li>Una plataforma para análisis de datos y programación en Python
+<ul>
+<li>Frecuencia: <strong>4</strong></li>
+</ul></li>
+<li>Un editor de texto básico para códigos
+<ul>
+<li>Frecuencia: <strong>5</strong></li>
+</ul></li>
+<li>Una herramienta para diseño gráfico
+<ul>
+<li>Frecuencia: <strong>3</strong></li>
+</ul></li>
+</ol>
+<p><strong>Explicación del cálculo:</strong> - Cuando una línea contiene
+varias categorías, cada una se cuenta de forma independiente. - Se han
+desglosado todas las categorías mencionadas en cada línea y luego sumado
+las ocurrencias por categoría.</p>
+<p><strong>TABLA 1.</strong>. Frecuencia de las respuestas a la pregunta
+<em>“¿Qué es R Studio y para qué se utiliza?”</em>, en la pre-prueba y
+post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R</td>
+<td>15 (71)</td>
+<td>14 (54)</td>
+</tr>
+<tr class="even">
+<td>Python</td>
+<td>4 (19)</td>
+<td>4 (15)</td>
+</tr>
+<tr class="odd">
+<td>Editor</td>
+<td>2 (10)</td>
+<td>5 (19)</td>
+</tr>
+<tr class="even">
+<td>Gráfico</td>
+<td>0 (0)</td>
+<td>3 (12)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-2.-describe-dos-de-los-componentes-principales-de-la-interfaz-de-r-studio-y-su-función."
+class="section level3">
+<h3>ITEM 2. Describe dos de los componentes principales de la interfaz
+de R Studio y su función.</h3>
+<div id="pre-prueba-1" class="section level4">
+<h4>Pre-prueba</h4>
+<p><strong>Clasificación de las respuestas</strong>:</p>
+<p>Todas las respuestas son <strong>insuficientes</strong> y no cumplen
+con los criterios necesarios para evaluar el conocimiento sobre los
+componentes principales de la interfaz de R Studio y sus funciones.</p>
+</div>
+<div id="post-prueba-1" class="section level4">
+<h4>Post-prueba</h4>
+<p><strong>Clasificación de las respuestas</strong>:</p>
+<ul>
+<li><strong>Buenas</strong>: 3 respuestas</li>
+<li><strong>Aceptables</strong>: 4 respuestas.</li>
+<li><strong>Parcialmente aceptables</strong>: 5 respuestas.</li>
+<li><strong>Insuficientes</strong>: 5 respuestas.</li>
+</ul>
+<p><strong>Explicación del cálculo:</strong> - Cuando una línea contiene
+varias categorías, cada una se cuenta de forma independiente.</p>
+<p><strong>TABLA 2.</strong>. Clasificación de las respuestas a la
+pregunta <em>“Describe dos de los componentes principales de la interfaz
+de R Studio y su función”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buenas</td>
+<td>0 (0)</td>
+<td>3 (14)</td>
+</tr>
+<tr class="even">
+<td>Aceptables</td>
+<td>0 (0)</td>
+<td>4 (19)</td>
+</tr>
+<tr class="odd">
+<td>Parcialmente aceptables</td>
+<td>0 (0)</td>
+<td>5 (24)</td>
+</tr>
+<tr class="even">
+<td>Insuficientes</td>
+<td>4 (20)</td>
+<td>5 (24)</td>
+</tr>
+<tr class="odd">
+<td>No respondió</td>
+<td>16 (80)</td>
+<td>4 (19)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-3.-menciona-dos-tipos-de-datos-que-se-pueden-manejar-en-r."
+class="section level3">
+<h3>ITEM 3. Menciona dos tipos de datos que se pueden manejar en R.</h3>
+<div id="criterios-de-evaluación" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Precisión</strong>: Se espera que las respuestas mencionen
+tipos de datos reconocidos en R, como:
+<ul>
+<li><strong>Numéricos</strong> (numeric, integer)</li>
+<li><strong>Caracteres</strong> (character)</li>
+<li><strong>Lógicos</strong> (logical)</li>
+<li><strong>Factores</strong> (factor)</li>
+<li><strong>Datos complejos</strong> (complex)</li>
+<li><strong>Fechas y tiempos</strong> (Date, POSIXct, POSIXlt)</li>
+</ul></li>
+<li><strong>Relevancia</strong>: Las respuestas deben estar relacionadas
+con los tipos de datos en R, no con el uso de R.</li>
+</ol>
+</div>
+<div id="pre-prueba-2" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Buenas</strong>:
+<ul>
+<li>Ninguna respuesta cumple completamente con los criterios
+esperados.</li>
+</ul></li>
+<li><strong>Parcialmente aceptables</strong>:
+<ul>
+<li>“Gráficas, datos numéricos” (1/2 correcta).</li>
+</ul></li>
+<li><strong>Insuficientes</strong>:
+<ul>
+<li>“graficas”</li>
+<li>“estadisticos”</li>
+<li>(Vacío)</li>
+<li>“No tengo idea”</li>
+<li>“ni idea”</li>
+<li>“No se”</li>
+<li>“Estadisticos”</li>
+<li>“cuantitativos, descriptivos”</li>
+<li>“N/A”</li>
+</ul></li>
+</ul>
+<hr />
+<p><strong>Conclusión:</strong> La mayoría de las respuestas son
+<strong>insuficientes</strong>. Solo una respuesta es
+<strong>parcialmente aceptable</strong>, al mencionar “datos
+numéricos”.</p>
+</div>
+<div id="post-prueba-2" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-1" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Buenas</strong>: 6 respuestas
+<ul>
+<li>“Caracteres y variables numericas.”</li>
+<li>“Caracteres y numeros.”</li>
+<li>“caracteres y datos numericos.”</li>
+<li>“categóricos y numéricos.”</li>
+<li>“numericos, categoricos.”</li>
+<li>“Datos categoricos y datos numericos.”</li>
+</ul></li>
+<li><strong>Parcialmente aceptables</strong>: 6 respuestas
+<ul>
+<li>“Datos numericos.”</li>
+<li>“Variables numericas y datos estadisticos.”</li>
+<li>“Datos numericos y cualitativos.”</li>
+<li>“numéricos, variables cualitativas.”</li>
+<li>“Vectores y data frames.”</li>
+<li>“Se pueden manejar vectores y data.frame.”</li>
+</ul></li>
+<li><strong>Insuficientes</strong>: 8 respuestas
+<ul>
+<li>“.”</li>
+<li>“Descriptivos.”</li>
+<li>“Se trabajan datos estadisticos y diferentes variables.”</li>
+<li>“read.csv() , mean().”</li>
+<li>“Regresion Lineal &amp; Coeficientes correlacional.”</li>
+<li>“Estadisticos y variables.”</li>
+<li>“csv y xls (Excel).”</li>
+<li>“excel y word.”</li>
+</ul></li>
+</ul>
+<p><strong>Conclusión:</strong> Las respuestas <strong>buenas</strong>
+mencionan dos tipos de datos válidos en R, como “numéricos”,
+“caracteres” y “categóricos”. Las respuestas <strong>parcialmente
+aceptables</strong> incluyen al menos un tipo de dato correcto, pero son
+incompletas o confusas. Las respuestas <strong>insuficientes</strong> no
+abordan correctamente la pregunta o mencionan conceptos trabajados pero
+no específicos para la pregunta.</p>
+<p><strong>TABLA 3.</strong>. Clasificación de las respuestas a la
+pregunta <em>“Menciona dos tipos de datos que se pueden manejar en
+R”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buenas</td>
+<td>0 (0)</td>
+<td>6 (30)</td>
+</tr>
+<tr class="even">
+<td>Parcialmente aceptables</td>
+<td>1 (5)</td>
+<td>6 (30)</td>
+</tr>
+<tr class="odd">
+<td>Insuficientes</td>
+<td>9 (45)</td>
+<td>8 (40)</td>
+</tr>
+<tr class="even">
+<td>No respondió</td>
+<td>10 (50)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-4.-qué-comando-usarías-para-verificar-el-tipo-o-estructura-de-dato-de-un-objeto-en-r"
+class="section level3">
+<h3>ITEM 4. ¿Qué comando usarías para verificar el tipo o estructura de
+dato de un objeto en R?</h3>
+<div id="criterios-de-evaluación-1" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Comandos válidos en R para verificar el tipo o estructura de
+un objeto:</strong>
+<ul>
+<li><strong><code>typeof()</code></strong>: Devuelve el tipo interno del
+objeto (e.g., “integer”, “double”, “character”).</li>
+<li><strong><code>class()</code></strong>: Devuelve la clase del objeto
+(e.g., “data.frame”, “matrix”, “numeric”).</li>
+<li><strong><code>str()</code></strong>: Muestra la estructura del
+objeto de manera compacta.</li>
+<li><strong><code>mode()</code></strong> (menos común): Devuelve el modo
+del objeto (e.g., “numeric”, “character”).</li>
+<li><strong><code>attributes()</code></strong>: Devuelve los atributos
+del objeto, si los tiene.</li>
+</ul></li>
+<li><strong>Comandos incorrectos o inexistentes:</strong>
+<ul>
+<li>Comandos como <code>type()</code>, <code>object_type()</code> no
+existen en R y son incorrectos.</li>
+</ul></li>
+</ol>
+<p>Respuestas que incluyan comandos válidos serán evaluadas como buenas.
+Respuestas que solo incluyan comandos incorrectos serán consideradas
+insuficientes. Respuestas que mezclen válidos e inválidos serán
+parcialmente aceptables.</p>
+</div>
+<div id="pre-prueba-3" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-2" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Buenas</strong> (comandos válidos): 3 respuestas
+<ul>
+<li><code>typeof()</code><br />
+</li>
+<li><code>class()</code></li>
+</ul></li>
+<li><strong>Parcialmente aceptables</strong> (mezcla de válidos e
+inválidos): 2 respuestas
+<ul>
+<li><code>class(), object_type()</code></li>
+</ul></li>
+<li><strong>Insuficientes</strong> (comandos incorrectos): 14 respuestas
+<ul>
+<li><code>object_type()</code><br />
+</li>
+<li><code>type()</code><br />
+</li>
+<li><code>type(), object_type()</code></li>
+</ul></li>
+</ul>
+<p><strong>Conclusión:</strong> Las respuestas <strong>buenas</strong>
+incluyen comandos válidos como <code>typeof()</code> y
+<code>class()</code>. Las respuestas <strong>parcialmente
+aceptables</strong> combinan comandos válidos e inválidos, mientras que
+las respuestas <strong>insuficientes</strong> solo contienen comandos
+incorrectos.</p>
+<p>Se observa que la mayoría de las respuestas son incorrectas, lo que
+sugiere una confusión general sobre los comandos válidos en R para
+verificar tipos o estructuras de datos.</p>
+</div>
+<div id="post-prueba-3" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-3" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Buenas</strong> (comandos válidos):
+<ul>
+<li><code>class()</code> (12 respuestas).</li>
+</ul></li>
+<li><strong>Parcialmente aceptables</strong> (mezcla de válidos e
+inválidos):
+<ul>
+<li><code>type(), class()</code> (1 respuesta).<br />
+</li>
+<li><code>class(), object_type()</code> (1 respuesta).</li>
+</ul></li>
+<li><strong>Insuficientes</strong> (comandos incorrectos):
+<ul>
+<li><code>type()</code> (6 respuestas).</li>
+</ul></li>
+</ul>
+<p><strong>Conclusión:</strong> La mayoría de las respuestas son
+<strong>buenas</strong>, ya que mencionan el comando válido
+<code>class()</code>. Sin embargo, hay confusión con el uso de comandos
+inexistentes como <code>type()</code> y <code>object_type()</code>.</p>
+<p>Se recomienda reforzar el conocimiento sobre los comandos válidos en
+R, como <code>typeof()</code>, <code>class()</code> y
+<code>str()</code>, para evitar confusiones con comandos
+inexistentes.</p>
+<p><strong>TABLA 4.</strong>. Clasificación de las respuestas a la
+pregunta <em>“¿Qué comando usarías para verificar el tipo o estructura
+de dato de un objeto en R?”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buenas</td>
+<td>3 (15)</td>
+<td>12 (60)</td>
+</tr>
+<tr class="even">
+<td>Parcialmente aceptables</td>
+<td>2 (10)</td>
+<td>2 (10)</td>
+</tr>
+<tr class="odd">
+<td>Insuficientes</td>
+<td>14 (70)</td>
+<td>6 (30)</td>
+</tr>
+<tr class="even">
+<td>No respondió</td>
+<td>1 (5)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-5.-qué-comando-utilizarías-para-cargar-un-archivo-csv-en-r"
+class="section level3">
+<h3>ITEM 5. ¿Qué comando utilizarías para cargar un archivo CSV en
+R?</h3>
+<div id="criterios-de-evaluación-2" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Comandos válidos en R para cargar un archivo CSV:</strong>
+<ul>
+<li><strong><code>read.csv()</code></strong>: Es el comando más común y
+estándar en R para leer archivos CSV.</li>
+<li><strong><code>read_csv()</code></strong> (del paquete
+<code>readr</code>): Es una alternativa moderna y más rápida, aunque
+requiere cargar el paquete <code>tidyverse</code> o
+<code>readr</code>.</li>
+</ul></li>
+<li><strong>Comandos incorrectos o inexistentes:</strong>
+<ul>
+<li><strong><code>load.csv()</code></strong>,
+<strong><code>import.csv()</code></strong>,
+<strong><code>read_file()</code></strong>: No son comandos válidos en R
+para cargar CSVs.</li>
+</ul></li>
+</ol>
+<p>Respuestas que incluyan comandos válidos serán evaluadas como
+<strong>buenas</strong>. Respuestas que mezclen comandos válidos e
+inválidos serán <strong>parcialmente aceptables</strong>. Respuestas que
+solo incluyan comandos incorrectos serán
+<strong>insuficientes</strong>.</p>
+</div>
+<div id="pre-prueba-4" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-4" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Buenas</strong> (comandos válidos): 2 respuestas
+<ul>
+<li><code>read.csv()</code> (2 respuestas).</li>
+</ul></li>
+<li><strong>Parcialmente aceptables</strong>: 0 respuestas.
+<ul>
+<li>Ninguna.</li>
+</ul></li>
+<li><strong>Insuficientes</strong> (comandos incorrectos): 17
+respuestas.
+<ul>
+<li><code>load.csv()</code> (11 respuestas).<br />
+</li>
+<li><code>import.csv()</code> (5 respuestas).<br />
+</li>
+<li><code>import.csv(), load.csv()</code> (2 respuestas).<br />
+</li>
+<li><code>import.csv(), read_file()</code> (1 respuesta).</li>
+</ul></li>
+</ul>
+<p><strong>Conclusión:</strong> La mayoría de las respuestas son
+<strong>insuficientes</strong>, ya que mencionan comandos inexistentes
+como <code>load.csv()</code> y <code>import.csv()</code>. Solo dos
+respuestas son <strong>buenas</strong>, indicando el uso correcto de
+<code>read.csv()</code>.</p>
+<p>Se recomienda reforzar el conocimiento sobre los comandos estándar en
+R para cargar archivos, especialmente <code>read.csv()</code> y, si se
+trabaja con <code>tidyverse</code>, <code>read_csv()</code>.</p>
+</div>
+<div id="post-prueba-4" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-5" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Buenas</strong> (comandos válidos): 19 respuestas
+<ul>
+<li><code>read.csv()</code> (19 respuestas).</li>
+</ul></li>
+<li><strong>Parcialmente aceptables</strong>: 1 respuesta
+<ul>
+<li><code>read.csv(), read_xlxs</code> (1 respuesta).</li>
+</ul></li>
+<li><strong>Insuficientes</strong> (comandos incorrectos): 0 respuestas.
+<ul>
+<li>Ninguna.</li>
+</ul></li>
+</ul>
+<p><strong>Conclusión:</strong> La mayoría de las respuestas son
+<strong>buenas</strong>, ya que mencionan correctamente el uso de
+<code>read.csv()</code>. Solo una respuesta es <strong>parcialmente
+aceptable</strong> debido a la inclusión de un comando incorrecto
+(<code>read_xlxs</code>), que no existe en R.</p>
+<p>Se puede concluir que los participantes tienen un buen entendimiento
+del comando estándar para cargar archivos CSV en R. Sin embargo, sería
+útil reforzar la diferencia entre cargar archivos CSV
+(<code>read.csv()</code>) y otros formatos como Excel
+(<code>read_xlsx()</code> del paquete <code>readxl</code>).</p>
+<p><strong>TABLA 5.</strong>. Clasificación de las respuestas a la
+pregunta <em>“¿Qué comando utilizarías para cargar un archivo CSV en
+R?”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buenas</td>
+<td>2 (11)</td>
+<td>19 (95)</td>
+</tr>
+<tr class="even">
+<td>Parcialmente aceptables</td>
+<td>0 (0)</td>
+<td>1 (5)</td>
+</tr>
+<tr class="odd">
+<td>Insuficientes</td>
+<td>17 (89)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div id="item-6.-cuál-es-el-propósito-de-las-estadísticas-descriptivas"
+class="section level3">
+<h3>ITEM 6. ¿Cuál es el propósito de las estadísticas descriptivas?</h3>
+<div id="criterios-de-evaluación-3" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Propósito principal de las estadísticas
+descriptivas:</strong>
+<ul>
+<li><strong>Resumir y describir datos</strong>: Este es el propósito
+esencial de las estadísticas descriptivas. Incluye calcular medidas como
+la media, mediana, moda, desviación estándar, etc., y presentar datos de
+manera comprensible.</li>
+<li><strong>Representar datos gráficamente</strong>: Aunque no es el
+propósito principal, a menudo se utilizan gráficos básicos (como
+histogramas, diagramas de caja, etc.) para complementar la descripción
+de los datos.</li>
+</ul></li>
+<li><strong>Propósitos incorrectos o no relacionados:</strong>
+<ul>
+<li><strong>Probar hipótesis</strong>: Esto pertenece a las estadísticas
+inferenciales, no a las descriptivas.</li>
+<li><strong>Obtener información para poder eliminar datos</strong>: No
+es un propósito de las estadísticas descriptivas.</li>
+<li><strong>Crear gráficos avanzados</strong>: Aunque los gráficos
+pueden ser parte de las estadísticas descriptivas, “gráficos avanzados”
+no es un propósito específico.</li>
+</ul></li>
+<li><strong>Clasificación de respuestas:</strong>
+<ul>
+<li><strong>Buenas</strong>: Respuestas que mencionan únicamente
+“Resumir y describir datos”.</li>
+<li><strong>Parcialmente aceptables</strong>: Respuestas que combinan
+“Resumir y describir datos” con elementos secundarios no esenciales
+(e.g., “Crear gráficos avanzados”).</li>
+<li><strong>Insuficientes</strong>: Respuestas que no mencionan “Resumir
+y describir datos” o incluyen elementos incorrectos como “Probar
+hipótesis” o “Eliminar datos”.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-5" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-6" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Buenas</strong> (descripciones válidas): 7 respuestas.
+<ul>
+<li>“Resumir y describir datos” (7 respuestas).</li>
+</ul></li>
+<li><strong>Parcialmente aceptables</strong>: 7 respuestas
+<ul>
+<li>“Resumir y describir datos, Obtener información para poder eliminar
+datos” (1 respuesta).<br />
+</li>
+<li>“Probar hipótesis, Resumir y describir datos” (2 respuestas).<br />
+</li>
+<li>“Resumir y describir datos, Crear gráficos avanzados” (3
+respuestas).<br />
+</li>
+<li>“Probar hipótesis, Resumir y describir datos, Obtener información
+para poder eliminar datos” (1 respuesta).</li>
+</ul></li>
+<li><strong>Insuficientes</strong> (descripciones incorrectas): 5
+respuestas
+<ul>
+<li>“Crear gráficos avanzados” (1 respuesta).<br />
+</li>
+<li>“Probar hipótesis” (1 respuesta).<br />
+</li>
+<li>“Probar hipótesis, Obtener información para poder eliminar datos” (1
+respuesta).<br />
+</li>
+<li>“Probar hipótesis, Resumir y describir datos, Crear gráficos
+avanzados, Obtener información para poder eliminar datos” (2
+respuestas).</li>
+</ul></li>
+</ul>
+<p>La mayoría de las respuestas reconocen correctamente que el propósito
+principal de las estadísticas descriptivas es “Resumir y describir
+datos”. Sin embargo, algunas respuestas incluyen elementos incorrectos
+como “Probar hipótesis” o “Crear gráficos avanzados”, que no son
+propósitos de las estadísticas descriptivas.</p>
+</div>
+<div id="post-prueba-5" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-7" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Buenas</strong> (respuestas correctas):6 respuestas.
+<ul>
+<li>“Resumir y describir datos” (6 respuestas).</li>
+</ul></li>
+<li><strong>Parcialmente aceptables</strong>: 5 respuestas.
+<ul>
+<li>“Probar hipótesis, Resumir y describir datos, Crear gráficos
+avanzados” (1 respuesta).<br />
+</li>
+<li>“Resumir y describir datos, Obtener información para poder eliminar
+datos” (1 respuesta).<br />
+</li>
+<li>“Probar hipótesis, Resumir y describir datos” (3 respuestas).</li>
+</ul></li>
+<li><strong>Insuficientes</strong> (respuestas incorrectas): 9
+respuestas.
+<ul>
+<li>“Probar hipótesis, Crear gráficos avanzados” (1 respuesta).<br />
+</li>
+<li>“Probar hipótesis” (5 respuestas).<br />
+</li>
+<li>“Crear gráficos avanzados” (1 respuesta).<br />
+</li>
+<li>“Probar hipótesis, Resumir y describir datos, Crear gráficos
+avanzados, Obtener información para poder eliminar datos” (2
+respuestas).<br />
+</li>
+<li>“Obtener información para poder eliminar datos” (1 respuesta).<br />
+</li>
+<li>“Probar hipótesis, Crear gráficos avanzados, Obtener información
+para poder eliminar datos” (1 respuesta).</li>
+</ul></li>
+</ul>
+<p>La mayoría de las respuestas incorrectas incluyen conceptos ajenos a
+las estadísticas descriptivas, como “Probar hipótesis” o “Obtener
+información para poder eliminar datos”. Esto indica una confusión entre
+las estadísticas descriptivas e inferenciales. Es necesario reforzar el
+conocimiento sobre el propósito específico de las estadísticas
+descriptivas.</p>
+<p><strong>TABLA 6.</strong>. Clasificación de las respuestas a la
+pregunta <em>“¿Cuál es el propósito de las estadísticas
+descriptivas?”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buenas</td>
+<td>7 (35)</td>
+<td>6 (30)</td>
+</tr>
+<tr class="even">
+<td>Parcialmente aceptables</td>
+<td>7 (35)</td>
+<td>5 (25)</td>
+</tr>
+<tr class="odd">
+<td>Insuficientes</td>
+<td>5 (25)</td>
+<td>9 (45)</td>
+</tr>
+<tr class="even">
+<td>No respondió</td>
+<td>1 (5)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-7.-qué-función-de-r-usarías-para-calcular-el-promedio-de-un-conjunto-de-datos"
+class="section level3">
+<h3>ITEM 7. ¿Qué función de R usarías para calcular el promedio de un
+conjunto de datos?</h3>
+<div id="criterios-de-evaluación-4" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Respuesta correcta:</strong>
+<ul>
+<li><strong><code>mean()</code></strong>: Es la función de R que se
+utiliza para calcular el promedio (media aritmética) de un conjunto de
+datos.</li>
+</ul></li>
+<li><strong>Respuestas incorrectas:</strong>
+<ul>
+<li><strong><code>average()</code></strong>: No es una función válida en
+R para calcular el promedio. Aunque “average” es el término en inglés
+para promedio, R no tiene una función llamada
+<code>average()</code>.</li>
+<li><strong><code>median()</code></strong>: Aunque es una función válida
+en R, calcula la mediana, no el promedio.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-6" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-8" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>:4 respuestas.
+<ul>
+<li><code>mean()</code> (4 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas</strong>: 16 respuestas.
+<ul>
+<li><code>average()</code> (14 respuestas).<br />
+</li>
+<li><code>median()</code> (2 respuestas).</li>
+</ul></li>
+</ul>
+<p>La mayoría de las respuestas incorrectas indican una confusión común
+entre el término “average” (promedio, usado en Excel) y su
+implementación en R. Esto sugiere que es necesario reforzar el
+conocimiento práctico sobre las funciones específicas del lenguaje
+R.</p>
+</div>
+<div id="post-prueba-6" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-9" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>: 20 respuestas.
+<ul>
+<li><code>mean()</code> (20 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas</strong>: 0 respuestas.
+<ul>
+<li>Ninguna.</li>
+</ul></li>
+</ul>
+<p>Todas las respuestas son correctas, lo que demuestra un dominio
+completo de la destreza.</p>
+<p><strong>TABLA 7.</strong>. Clasificación de las respuestas a la
+pregunta <em>“¿Qué función de R usarías para calcular el promedio de un
+conjunto de datos?”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>4 (20)</td>
+<td>20 (100)</td>
+</tr>
+<tr class="even">
+<td>Incorrectas</td>
+<td>16 (80)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-8.-qué-tipo-de-gráfico-sería-más-adecuado-para-representar-la-relación-entre-dos-variables-numéricas"
+class="section level3">
+<h3>ITEM 8. ¿Qué tipo de gráfico sería más adecuado para representar la
+relación entre dos variables numéricas?</h3>
+<div id="criterios-de-evaluación-5" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Respuesta correcta:</strong>
+<ul>
+<li><strong>Gráfico de Dispersión (“Scatterplot”)</strong>: Es el tipo
+de gráfico más adecuado para representar la relación entre dos variables
+numéricas. Permite observar patrones, correlaciones o tendencias entre
+las variables.</li>
+</ul></li>
+<li><strong>Respuestas incorrectas:</strong>
+<ul>
+<li><strong>Diagrama de Barras</strong>: Se utiliza para representar
+frecuencias o comparar categorías, no para mostrar relaciones entre
+variables numéricas.</li>
+<li><strong>Histograma</strong>: Se utiliza para mostrar la distribución
+de una sola variable numérica, no para analizar relaciones entre dos
+variables.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-7" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-10" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>: 10 respuestas.
+<ul>
+<li>“Gráfico de Dispersión (‘Scatterplot’)” (10 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas</strong>: 9 respuestas.
+<ul>
+<li>“Diagrama de Barras” (8 respuestas).<br />
+</li>
+<li>“Histograma” (1 respuesta).</li>
+</ul></li>
+</ul>
+<p>Aunque la mayoría respondió correctamente con “Gráfico de Dispersión
+(‘Scatterplot’)”, un porcentaje significativo de respuestas incorrectas
+sugiere que algunos participantes confunden los propósitos de los
+diferentes tipos de gráficos, especialmente entre “Diagrama de Barras” y
+“Scatterplot”. Esto podría ser una oportunidad para reforzar conceptos
+básicos de visualización de datos.</p>
+</div>
+<div id="post-prueba-7" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-11" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>: 5 respuestas.
+<ul>
+<li>“Gráfico de Dispersión (‘Scatterplot’)” (5 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas</strong>: 15 respuestas.
+<ul>
+<li>“Histograma” (11 respuestas).<br />
+</li>
+<li>“Diagrama de Barras” (4 respuestas).</li>
+</ul></li>
+</ul>
+<p>La mayoría de las respuestas son incorrectas. Esto sugiere una
+confusión significativa en la identificación del gráfico adecuado para
+analizar relaciones entre dos variables numéricas. Sería útil reforzar
+los conceptos básicos de visualización de datos, especialmente el
+propósito de cada tipo de gráfico.</p>
+<p><strong>TABLA 8.</strong>. Clasificación de las respuestas a la
+pregunta <em>“¿Qué tipo de gráfico sería más adecuado para representar
+la relación entre dos variables numéricas?”</em>, en la pre-prueba y
+post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>10 (50)</td>
+<td>5 (25)</td>
+</tr>
+<tr class="even">
+<td>Incorrectas</td>
+<td>9 (45)</td>
+<td>15 (75)</td>
+</tr>
+<tr class="odd">
+<td>No respondió</td>
+<td>1 (5)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-9.-cuántas-variables-numéricas-se-necesitan-para-crear-un-histograma"
+class="section level3">
+<h3>ITEM 9. ¿Cuántas variables numéricas se necesitan para crear un
+histograma?</h3>
+<div id="criterios-de-evaluación-6" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Respuesta correcta:</strong>
+<ul>
+<li>Un histograma requiere <strong>solo una variable numérica</strong>
+para analizar su distribución (frecuencia de valores en
+intervalos).</li>
+</ul></li>
+<li><strong>Respuestas incorrectas:</strong>
+<ul>
+<li><strong>2, 3 o 4 variables</strong>: Estas respuestas son
+incorrectas, ya que un histograma no analiza múltiples variables
+numéricas a la vez. Si se tienen múltiples variables, se necesitarían
+histogramas separados para cada una.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-8" class="section level4">
+<h4>Pre-prueba:</h4>
+</div>
+<div id="clasificación-de-las-respuestas-12" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>: 0 respuestas.
+<ul>
+<li>Ninguna (0 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas</strong>: 19 respuestas.
+<ul>
+<li>“2” (9 respuestas).<br />
+</li>
+<li>“3” (5 respuestas).<br />
+</li>
+<li>“4” (6 respuestas).</li>
+</ul></li>
+</ul>
+<p>Ninguna de las respuestas fue correcta. Esto indica un malentendido
+generalizado sobre el concepto de histogramas y la cantidad de variables
+que requieren. Sería útil aclarar que un histograma analiza la
+distribución de <strong>una sola variable numérica</strong> y no
+requiere múltiples variables.</p>
+</div>
+<div id="post-prueba-8" class="section level4">
+<h4>Post-prueba:</h4>
+</div>
+<div id="clasificación-de-las-respuestas-13" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>: 8 respuestas.
+<ul>
+<li>“1” (8 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas</strong>: 12 respuestas.
+<ul>
+<li>“2” (11 respuestas).<br />
+</li>
+<li>“3” (1 respuesta).</li>
+</ul></li>
+</ul>
+<p>Aunque una proporción significativa de participantes respondió
+correctamente (40%), la mayoría (60%) eligió respuestas incorrectas,
+principalmente “2”. Esto sugiere una confusión común sobre el propósito
+de un histograma y la cantidad de variables que requiere. Sería útil
+reforzar la explicación de que un histograma analiza la distribución de
+<strong>una sola variable numérica</strong>.</p>
+<p><strong>TABLA 9.</strong>. Clasificación de las respuestas a la
+pregunta <em>“¿Cuántas variables numéricas se necesitan para crear un
+histograma?”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>0 (0)</td>
+<td>8 (40)</td>
+</tr>
+<tr class="even">
+<td>Incorrectas</td>
+<td>19 (95)</td>
+<td>12 (60)</td>
+</tr>
+<tr class="odd">
+<td>No respondió</td>
+<td>1 (5)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-10.-qué-función-usarías-para-crear-un-gráfico-de-barras-en-r"
+class="section level3">
+<h3>ITEM 10. ¿Qué función usarías para crear un gráfico de barras en
+R?</h3>
+<div id="criterios-de-evaluación-7" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Respuesta correcta:</strong>
+<ul>
+<li><strong><code>barplot()</code></strong>:
+<ul>
+<li>Es la función en R diseñada específicamente para crear gráficos de
+barras.</li>
+</ul></li>
+</ul></li>
+<li><strong>Respuestas incorrectas:</strong>
+<ul>
+<li><strong><code>hist()</code></strong>: Esta función se usa para crear
+histogramas, que muestran la distribución de una variable numérica.</li>
+<li><strong><code>boxplot()</code></strong>: Esta función genera
+diagramas de caja (boxplots), útiles para visualizar la distribución y
+los valores atípicos de una variable numérica.</li>
+<li><strong><code>scatterplot()</code></strong>: Esta función (o
+similar, como <code>plot()</code>) se utiliza para gráficos de
+dispersión (scatterplots), que muestran la relación entre dos variables
+numéricas.</li>
+<li><strong>Combinaciones incorrectas</strong>: Como
+<code>barplot(), hist()</code> indican confusión sobre el propósito de
+cada función.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-9" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-14" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>: 11 respuestas.
+<ul>
+<li>“<code>barplot()</code>” (11 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas</strong>: 9 respuestas.
+<ul>
+<li>“<code>hist()</code>” (2 respuestas).<br />
+</li>
+<li>“<code>barplot(), hist()</code>” (1 respuesta).<br />
+</li>
+<li>“<code>boxplot()</code>” (3 respuestas).<br />
+</li>
+<li>“<code>scatterplot()</code>” (3 respuestas).</li>
+</ul></li>
+</ul>
+<p>Aunque la mayoría de las respuestas fueron correctas, ocho
+participantes mostró confusión, principalmente al seleccionar funciones
+como <code>hist()</code> o <code>boxplot()</code>. Esto indica que
+algunos participantes no comprenden completamente las diferencias entre
+los tipos de gráficos y las funciones asociadas en R. Sería útil
+reforzar el propósito de cada función en el contexto de visualización de
+datos.</p>
+</div>
+<div id="post-prueba-9" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-15" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>:
+<ul>
+<li>“<code>barplot()</code>” (15 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas</strong>:
+<ul>
+<li>“<code>hist()</code>” (2 respuestas).<br />
+</li>
+<li>“<code>barplot(), hist()</code>” (2 respuestas).<br />
+</li>
+<li>“<code>boxplot()</code>” (1 respuesta).</li>
+</ul></li>
+</ul>
+<p>La mayoría de las respuestas fueron correctas, indicando un buen
+entendimiento general del uso de la función <code>barplot()</code> para
+gráficos de barras en R. Sin embargo, algunas de las respuestas las
+respuestas mostraron confusión, principalmente al incluir funciones como
+<code>hist()</code> o <code>boxplot()</code>. Esto sugiere que, aunque
+la mayoría comprende el propósito de <code>barplot()</code>, un pequeño
+grupo podría beneficiarse de una explicación más clara sobre las
+diferencias entre estas funciones y los gráficos que generan.</p>
+<p><strong>TABLA 10.</strong>. Clasificación de las respuestas a la
+pregunta <em>“¿Qué función usarías para crear un gráfico de barras en
+R?”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>11 (58)</td>
+<td>15 (75)</td>
+</tr>
+<tr class="even">
+<td>Incorrectas</td>
+<td>8 (42)</td>
+<td>5 (25)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-11.-escribe-el-código-más-sencillo-para-crear-un-gráfico-de-dispersión-que-muestre-la-relación-entre-las-variables-x-e-y-de-un-data-frame-llamado-datos."
+class="section level3">
+<h3>ITEM 11. Escribe el código más sencillo para crear un gráfico de
+dispersión que muestre la relación entre las variables X e Y de un data
+frame llamado datos.</h3>
+<div id="criterios-de-evaluación-8" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Respuesta correcta:</strong>
+<ul>
+<li><p>En R, el código más sencillo para crear un gráfico de dispersión
+es:</p>
+<pre class="r"><code>plot(datos$X, datos$Y)</code></pre>
+<p>O también, utilizando fórmulas:</p>
+<pre class="r"><code>plot(Y ~ X, data = datos)</code></pre></li>
+</ul></li>
+<li><strong>Respuestas parcialmente correctas:</strong>
+<ul>
+<li>Respuestas que mencionan la intención de crear un gráfico de
+dispersión, pero no especifican el código correcto o utilizan
+terminología incorrecta como <code>scatterplot()</code> (que no es una
+función base en R, pero podría ser válida en otros contextos si se usa
+una librería específica).</li>
+</ul></li>
+<li><strong>Respuestas incorrectas:</strong>
+<ul>
+<li>Respuestas que no tienen relación con la creación de un gráfico de
+dispersión en R, como fórmulas matemáticas o respuestas que indican
+desconocimiento.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-10" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-16" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>: 0 respuestas.
+<ul>
+<li>Ninguna.</li>
+</ul></li>
+<li><strong>Parcialmente correctas</strong>: 1 respuesta.
+<ul>
+<li>“scatterplot(x,y)” (1 respuesta).</li>
+</ul></li>
+<li><strong>Incorrectas</strong>: 4 respuestas.
+<ul>
+<li>“No sé” / “ni idea” / “N/A” (3 respuestas).<br />
+</li>
+<li>“y = mx + b” (1 respuesta).</li>
+</ul></li>
+</ul>
+<p>Ninguno de los participantes supo responder correctamente a la
+pregunta, y solo una respuesta mostró un intento parcial de describir un
+gráfico de dispersión. Esto indica que los participantes podrían
+necesitar una introducción básica sobre cómo crear gráficos de
+dispersión en R, enfatizando el uso de la función <code>plot()</code> y
+la sintaxis adecuada para referirse a columnas de un data frame.</p>
+</div>
+<div id="post-prueba-10" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-17" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas</strong>: 3 respuestas.
+<ul>
+<li>“scatter_gluco_insulina &lt;- ggplot(diabetes3, aes(x = glucosa, y =
+insulina)) + geom_point(color = ‘darkred’) + labs(x = ‘Glucosa’, y =
+‘Insulina’) scatter_gluco_insulina”.<br />
+</li>
+<li>“scatter_edad_glucoinsulina &lt;- ggplot(diabetes3, aes(x =
+edad_diagnostico, y = indice_gi)) + geom_point(color = ‘deeppink3’) +
+labs(x = ‘Edad’, y = ‘Indice glucosa/insulina’)
+scatter_edad_glucoinsulina”.</li>
+<li>“scatter_form &lt;- ggplot(datos, aes(x = pregunta y = respuesta)) +
+geom_point(color = ‘blue’) + labs(x = ‘pregunta’, y = ‘respuesta’)
+scatter_form”.</li>
+</ul></li>
+<li><strong>Parcialmente correctas</strong>: 1 respuestas.
+<ul>
+<li>“library(ggplot2)”.</li>
+</ul></li>
+<li><strong>Incorrectas</strong>: 13 respuestas.
+<ul>
+<li>Todas las demás respuestas.</li>
+</ul></li>
+</ul>
+<p>La mayoría de las respuestas fueron incorrectas (74%), lo que indica
+confusión sobre la sintaxis y las funciones para crear gráficos de
+dispersión en R. Aunque algunas respuestas correctas utilizaron
+<code>ggplot2</code>, muchas otras fallaron en presentar un código
+válido o completo. Esto sugiere la necesidad de reforzar el conocimiento
+básico sobre el uso de <code>ggplot2</code> y la función base
+<code>plot()</code> en R.</p>
+<p><strong>TABLA 11.</strong>. Clasificación de las respuestas a la
+pregunta <em>“Escribe el código más sencillo para crear un gráfico de
+dispersión que muestre la relación entre las variables X e Y de un data
+frame llamado datos”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>0 (0)</td>
+<td>3 (15)</td>
+</tr>
+<tr class="even">
+<td>Parcialmente correctas</td>
+<td>1 (5)</td>
+<td>1 (5)</td>
+</tr>
+<tr class="odd">
+<td>Incorrectas</td>
+<td>4 (20)</td>
+<td>13 (65)</td>
+</tr>
+<tr class="even">
+<td>No respondió</td>
+<td>15 (75)</td>
+<td>3 (15)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div id="item-12.-qué-es-una-prueba-de-hipótesis-estadística"
+class="section level3">
+<h3>ITEM 12. ¿Qué es una prueba de hipótesis estadística?</h3>
+<div id="criterios-de-evaluación-9" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Respuestas correctas:</strong>
+<ul>
+<li>Una prueba de hipótesis estadística es un procedimiento para evaluar
+una suposición (hipótesis) sobre una población, basada en datos de una
+muestra. Su objetivo es determinar si hay suficiente evidencia
+estadística para rechazar la hipótesis nula (<span
+class="math inline">\(H_0\)</span>) en favor de la hipótesis alternativa
+(<span class="math inline">\(H_a\)</span>).<br />
+Ejemplo de respuesta correcta:
+<ul>
+<li>“Un procedimiento estadístico para evaluar una hipótesis sobre una
+población con base en datos muestrales.”</li>
+</ul></li>
+</ul></li>
+<li><strong>Respuestas parcialmente correctas:</strong>
+<ul>
+<li>Respuestas que capturan parcialmente el objetivo de una prueba de
+hipótesis, como “evaluar predicciones estadísticas”, pero carecen de
+precisión o detalle.</li>
+</ul></li>
+<li><strong>Respuestas incorrectas:</strong>
+<ul>
+<li>Respuestas que no describen correctamente el objetivo de una prueba
+de hipótesis o que se desvían completamente del tema.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-11" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-18" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 0 respuestas.
+<ul>
+<li>Ninguna.</li>
+</ul></li>
+<li><strong>Parcialmente correctas:</strong> 18 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Un método para evaluar predicciones estadísticas” (15
+respuestas).<br />
+</li>
+<li>“Un método para evaluar predicciones estadísticas, Un método para
+evaluar la calidad de los datos” (2 respuestas).<br />
+</li>
+<li>“Un método para evaluar predicciones estadísticas, Un procedimiento
+para separar datos” (1 respuesta).</li>
+</ol>
+<ul>
+<li><strong>Incorrectas:</strong> 2 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Un método para evaluar la calidad de los datos” (1
+respuesta).<br />
+</li>
+<li>“Una técnica para visualizar datos” (1 respuesta).</li>
+</ol>
+<p><strong>Conclusión:</strong></p>
+<p>La mayoría de las respuestas fueron parcialmente correctas (90%),
+indicando que los participantes tienen una idea básica de que las
+pruebas de hipótesis están relacionadas con la evaluación de
+predicciones estadísticas, pero carecen de precisión y profundidad. Esto
+sugiere la necesidad de aclarar el concepto, enfatizando que las pruebas
+de hipótesis son procedimientos formales para evaluar suposiciones sobre
+poblaciones mediante datos muestrales.</p>
+</div>
+<div id="post-prueba-11" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-19" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 0 respuestas.
+<ul>
+<li>Ninguna.</li>
+</ul></li>
+<li><strong>Parcialmente correctas:</strong> 17 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Un método para evaluar predicciones estadísticas, Un método para
+evaluar la calidad de los datos” (4 respuestas).<br />
+</li>
+<li>“Un método para evaluar predicciones estadísticas” (13
+respuestas).</li>
+</ol>
+<ul>
+<li><strong>Incorrectas:</strong> 3 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Una técnica para visualizar datos, Un método para evaluar
+predicciones estadísticas” (1 respuesta).<br />
+</li>
+<li>“Una técnica para visualizar datos, Un método para evaluar
+predicciones estadísticas, Un procedimiento para separar datos, Un
+método para evaluar la calidad de los datos” (1 respuesta).</li>
+</ol>
+<p><strong>Conclusión:</strong></p>
+<p>La mayoría de las respuestas (85%) fueron parcialmente correctas,
+indicando que los participantes tienen una idea básica de que las
+pruebas de hipótesis están relacionadas con la evaluación de
+predicciones estadísticas, pero carecen de precisión y profundidad. Las
+respuestas incorrectas (15%) incluyeron conceptos irrelevantes o
+erróneos, como la visualización de datos o la separación de datos. Esto
+sugiere la necesidad de reforzar el conocimiento sobre el propósito y la
+estructura de las pruebas de hipótesis estadísticas.</p>
+<p><strong>TABLA 12.</strong>. Clasificación de las respuestas a la
+pregunta <em>“¿Qué es una prueba de hipótesis estadística?”</em>, en la
+pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>0 (0)</td>
+<td>0 (0)</td>
+</tr>
+<tr class="even">
+<td>Parcialmente correctas</td>
+<td>18 (90)</td>
+<td>17 (85)</td>
+</tr>
+<tr class="odd">
+<td>Incorrectas</td>
+<td>2 (10)</td>
+<td>3 (15)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-13.-seleccionar-la-prueba-correspondiente-al-tipo-de-pregunta-o-planteamiento-comparación-de-3-o-más-medias."
+class="section level3">
+<h3>ITEM 13. Seleccionar la prueba correspondiente al tipo de pregunta o
+planteamiento: Comparación de 3 o más medias.</h3>
+<div id="criterios-de-evaluación-10" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><p><strong>Respuestas correctas:</strong><br />
+La prueba estadística adecuada para comparar 3 o más medias es el
+<strong>ANOVA (Análisis de Varianza)</strong>. Esta prueba se utiliza
+para determinar si existen diferencias significativas entre las medias
+de tres o más grupos independientes.</p></li>
+<li><p><strong>Respuestas incorrectas:</strong></p>
+<ul>
+<li><strong>Prueba t:</strong> Es incorrecta porque la prueba t solo
+compara las medias de <strong>dos grupos</strong>.<br />
+</li>
+<li><strong>Prueba chi-cuadrado:</strong> Es incorrecta porque esta
+prueba se utiliza para analizar variables categóricas, no para comparar
+medias.<br />
+</li>
+<li><strong>Análisis de regresión:</strong> Es incorrecto porque esta
+técnica se utiliza para analizar relaciones entre variables dependientes
+y una o más variables independientes, no para comparar medias.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-12" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-20" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 6 respuestas.
+<ul>
+<li>“ANOVA” (6 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas:</strong> 12 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Prueba t” (6 respuestas).<br />
+</li>
+<li>“Prueba chi-cuadrado” (2 respuestas).<br />
+</li>
+<li>“Análisis de regresión” (4 respuestas).</li>
+</ol>
+<p><strong>Conclusión:</strong></p>
+<p>El <strong>33.3%</strong> de las respuestas identificaron
+correctamente que el <strong>ANOVA</strong> es la prueba adecuada para
+comparar 3 o más medias. Sin embargo, el <strong>66.7%</strong> de las
+respuestas fueron incorrectas, lo que evidencia una confusión común
+entre el uso de pruebas como la prueba t, chi-cuadrado y análisis de
+regresión. Esto sugiere la necesidad de aclarar las aplicaciones
+específicas de cada prueba estadística, especialmente en el contexto de
+comparación de medias.</p>
+</div>
+<div id="post-prueba-12" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-21" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><p><strong>Correctas:</strong> 18 respuestas.</p></li>
+<li><p>“ANOVA” (18 respuestas).</p></li>
+<li><p><strong>Incorrectas:</strong> 2 respuestas.</p></li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Prueba chi-cuadrado, análisis de regresión” (1 respuesta).<br />
+</li>
+<li>“Prueba chi-cuadrado” (1 respuesta).</li>
+</ol>
+<p><strong>Conclusión:</strong></p>
+<p>El <strong>89.5%</strong> de las respuestas identificaron
+correctamente que el <strong>ANOVA</strong> es la prueba adecuada para
+comparar 3 o más medias. Solo el <strong>10.5%</strong> de las
+respuestas fueron incorrectas, lo que indica una buena comprensión
+general del tema. Sin embargo, las respuestas incorrectas sugieren que
+algunos participantes confunden las aplicaciones de la prueba
+chi-cuadrado y el análisis de regresión, lo que podría resolverse con
+una explicación clara de los propósitos de cada prueba estadística.</p>
+<p><strong>TABLA 13.</strong>. Clasificación de las respuestas a la
+pregunta <em>“Seleccionar la prueba correspondiente al tipo de pregunta
+o planteamiento: Comparación de 3 o más medias”</em>, en la pre-prueba y
+post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>6 (30)</td>
+<td>18 (90)</td>
+</tr>
+<tr class="even">
+<td>Incorrectas</td>
+<td>12 (60)</td>
+<td>2 (10)</td>
+</tr>
+<tr class="odd">
+<td>No respondió</td>
+<td>2 (10)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-14.-seleccionar-la-prueba-correspondiente-al-tipo-de-pregunta-o-planteamiento-de-existe-una-relación-causa-efecto"
+class="section level3">
+<h3>ITEM 14. Seleccionar la prueba correspondiente al tipo de pregunta o
+planteamiento de ¿Existe una relación causa-efecto?</h3>
+<div id="criterios-de-evaluación-11" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Respuestas correctas:</strong><br />
+La prueba estadística adecuada para determinar una relación causa-efecto
+es el <strong>análisis de regresión</strong>.
+<ul>
+<li>El análisis de regresión evalúa cómo una variable dependiente cambia
+en respuesta a una o más variables independientes, lo que permite
+inferir relaciones causales (aunque no siempre implica causalidad
+directa, ya que depende del diseño experimental).</li>
+</ul></li>
+<li><strong>Respuestas incorrectas:</strong>
+<ul>
+<li><strong>Prueba chi-cuadrado:</strong> Es incorrecta porque esta
+prueba evalúa asociaciones entre variables categóricas, no relaciones
+causa-efecto.<br />
+</li>
+<li><strong>Prueba t:</strong> Es incorrecta porque compara medias entre
+dos grupos, pero no evalúa relaciones causa-efecto.<br />
+</li>
+<li><strong>ANOVA:</strong> Es incorrecta porque se utiliza para
+comparar medias entre tres o más grupos, pero no evalúa relaciones
+causa-efecto directamente.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-13" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-22" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 5 respuestas.
+<ul>
+<li>“Análisis de regresión” (5 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas:</strong> 13 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Prueba chi-cuadrado” (6 respuestas).<br />
+</li>
+<li>“Prueba t” (4 respuestas).<br />
+</li>
+<li>“ANOVA” (3 respuestas).</li>
+</ol>
+<p><strong>Conclusión:</strong></p>
+<p>Solo cinco de las respuestas identificaron correctamente que el
+<strong>análisis de regresión</strong> es la prueba adecuada para
+evaluar relaciones causa-efecto. La mayoría de las respuestas fueron
+incorrectas, lo que indica una confusión generalizada entre las
+aplicaciones de pruebas estadísticas como chi-cuadrado, t y ANOVA. Esto
+sugiere que sería útil reforzar la comprensión de los objetivos
+específicos de cada prueba estadística, especialmente en el contexto de
+relaciones causales.</p>
+</div>
+<div id="post-prueba-13" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-23" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 12 respuestas.
+<ul>
+<li>“Análisis de regresión” (12 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas:</strong> 8 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Prueba chi-cuadrado” (7 respuestas).<br />
+</li>
+<li>“Prueba t, análisis de regresión” (1 respuesta - parcialmente
+correcta, pero clasificada como incorrecta por incluir un error).</li>
+</ol>
+<p>**Conclusión:</p>
+<p>El <strong>60%</strong> de las respuestas identificaron correctamente
+que el <strong>análisis de regresión</strong> es la prueba adecuada para
+evaluar relaciones causa-efecto. Sin embargo, el <strong>40%</strong> de
+las respuestas fueron incorrectas, siendo la prueba chi-cuadrado el
+error más común. Esto refleja cierta confusión sobre las aplicaciones de
+esta prueba, especialmente en comparación con el análisis de regresión.
+Reforzar el entendimiento de las diferencias entre pruebas de asociación
+(chi-cuadrado) y análisis de relaciones (regresión) podría ser útil para
+mejorar la precisión en futuras respuestas.</p>
+<p><strong>TABLA 14.</strong>. Clasificación de las respuestas a la
+pregunta <em>“Seleccionar la prueba correspondiente al tipo de pregunta
+o planteamiento de ¿Existe una relación causa-efecto?”</em>, en la
+pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>5 (25)</td>
+<td>12 (60)</td>
+</tr>
+<tr class="even">
+<td>Incorrectas</td>
+<td>13 (65)</td>
+<td>8 (40)</td>
+</tr>
+<tr class="odd">
+<td>No respondió</td>
+<td>2 (10)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-15.-seleccionar-la-prueba-correspondiente-al-tipo-de-pregunta-o-planteamiento-de-comparación-de-dos-medias"
+class="section level3">
+<h3>ITEM 15. Seleccionar la prueba correspondiente al tipo de pregunta o
+planteamiento de: Comparación de dos medias</h3>
+<div id="criterios-de-evaluación-12" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Respuestas correctas:</strong><br />
+La prueba estadística adecuada para comparar dos medias es la
+<strong>prueba t (t de Student)</strong>.
+<ul>
+<li>Esta prueba evalúa si las medias de dos grupos son
+significativamente diferentes entre sí. Se utiliza en contextos como
+muestras independientes, muestras relacionadas o pares emparejados.</li>
+</ul></li>
+<li><strong>Respuestas incorrectas:</strong>
+<ul>
+<li><strong>Análisis de regresión:</strong> Es incorrecto porque esta
+técnica evalúa relaciones entre variables dependientes e independientes,
+pero no se utiliza para comparar dos medias.<br />
+</li>
+<li><strong>ANOVA:</strong> Es incorrecto porque esta prueba compara
+tres o más medias, no dos.<br />
+</li>
+<li><strong>Prueba chi-cuadrado:</strong> Es incorrecta porque evalúa
+asociaciones entre variables categóricas, no diferencias entre
+medias.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-14" class="section level4">
+<h4>Pre-prueba:</h4>
+</div>
+<div id="clasificación-de-las-respuestas-24" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 5 respuestas.
+<ul>
+<li>“Prueba t” (5 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas:</strong> 12 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Análisis de regresión” (3 respuestas).<br />
+</li>
+<li>“ANOVA” (3 respuestas).<br />
+</li>
+<li>“Prueba chi-cuadrado” (6 respuestas).</li>
+</ol>
+<p><strong>Conclusión:</strong></p>
+<p>Cinco de las respuestas identificaron correctamente que la
+<strong>prueba t</strong> es la adecuada para comparar dos medias. La
+mayoría de las respuestas fueron incorrectas, siendo la prueba
+chi-cuadrado el error más frecuente (6 respuestas). Esto indica una
+confusión significativa sobre las aplicaciones de las pruebas
+estadísticas, especialmente entre pruebas de comparación de medias
+(prueba t, ANOVA) y pruebas de asociación (chi-cuadrado). Se recomienda
+reforzar el conocimiento de las pruebas estadísticas básicas y sus
+aplicaciones específicas.</p>
+</div>
+<div id="post-prueba-14" class="section level4">
+<h4>Post-prueba:</h4>
+</div>
+<div id="clasificación-de-las-respuestas-25" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 13 respuestas.
+<ul>
+<li>“Prueba t” (13 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas:</strong> 6 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“ANOVA” (2 respuestas).<br />
+</li>
+<li>“Prueba chi-cuadrado” (3 respuestas).<br />
+</li>
+<li>“Análisis de regresión” (1 respuesta).</li>
+</ol>
+<p><strong>Conclusión:</strong></p>
+<p>La mayoría de las respuestas identificaron correctamente que la
+<strong>prueba t</strong> es la adecuada para comparar dos medias. Sin
+embargo, el <strong>27.8%</strong> de las respuestas fueron incorrectas,
+siendo la prueba chi-cuadrado el error más frecuente (3 respuestas,
+16.7%). Esto refleja un buen entendimiento general del uso de la prueba
+t, aunque persiste algo de confusión con las aplicaciones de otras
+pruebas estadísticas como ANOVA y chi-cuadrado. Se recomienda reforzar
+el conocimiento sobre las diferencias clave entre estas pruebas para
+reducir errores.</p>
+<p><strong>TABLA 15.</strong>. Clasificación de las respuestas a la
+pregunta <em>“Seleccionar la prueba correspondiente al tipo de pregunta
+o planteamiento de: Comparación de dos medias”</em>, en la pre-prueba y
+post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>5 (25)</td>
+<td>13 (65)</td>
+</tr>
+<tr class="even">
+<td>Incorrectas</td>
+<td>12 (60)</td>
+<td>6 (30)</td>
+</tr>
+<tr class="odd">
+<td>No respondió</td>
+<td>3 (15)</td>
+<td>1 (5)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-16.-seleccionar-la-prueba-correspondiente-al-tipo-de-pregunta-o-planteamiento-de-existe-una-asociación-entre-dos-variables-categóricas"
+class="section level3">
+<h3>ITEM 16. Seleccionar la prueba correspondiente al tipo de pregunta o
+planteamiento de: ¿Existe una asociación entre dos variables
+categóricas?</h3>
+<div id="criterios-de-evaluación-13" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<ol style="list-style-type: decimal">
+<li><strong>Respuestas correctas:</strong><br />
+La prueba estadística adecuada para determinar si existe una asociación
+entre dos variables categóricas es la <strong>prueba
+chi-cuadrado</strong>.
+<ul>
+<li>Esta prueba evalúa si existe una relación significativa entre dos
+variables categóricas, comparando las frecuencias observadas con las
+frecuencias esperadas bajo la hipótesis nula.</li>
+</ul></li>
+<li><strong>Respuestas incorrectas:</strong>
+<ul>
+<li><strong>ANOVA:</strong> Es incorrecto porque esta prueba compara
+medias entre tres o más grupos, y no evalúa asociaciones entre variables
+categóricas.<br />
+</li>
+<li><strong>Análisis de regresión:</strong> Es incorrecto porque evalúa
+relaciones entre variables continuas (o una variable dependiente
+continua y variables independientes).<br />
+</li>
+<li><strong>Prueba t:</strong> Es incorrecta porque compara medias entre
+dos grupos, pero no evalúa asociaciones entre variables
+categóricas.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-15" class="section level4">
+<h4>Pre-prueba:</h4>
+</div>
+<div id="clasificación-de-las-respuestas-26" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 4 respuestas.
+<ul>
+<li>“Prueba chi-cuadrado” (4 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas:</strong> 13 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“ANOVA” (4 respuestas).<br />
+</li>
+<li>“Análisis de regresión” (4 respuestas).<br />
+</li>
+<li>“Prueba t” (4 respuestas).<br />
+</li>
+<li>“Prueba t, ANOVA” (1 respuesta).</li>
+</ol>
+</div>
+</div>
+<div id="conclusión" class="section level3">
+<h3><strong>Conclusión:</strong></h3>
+<p>Solo cuatro de las respuestas identificaron correctamente que la
+<strong>prueba chi-cuadrado</strong> es la adecuada para determinar si
+existe una asociación entre dos variables categóricas. La mayoría de las
+respuestas fueron incorrectas, siendo los errores más comunes
+<strong>ANOVA</strong>, <strong>análisis de regresión</strong> y
+<strong>prueba t</strong> (cada uno con 4 respuestas). Esto refleja una
+confusión significativa sobre las aplicaciones de pruebas estadísticas,
+especialmente en el contexto de variables categóricas. Se recomienda
+reforzar el conocimiento sobre las pruebas estadísticas específicas para
+variables categóricas, como la prueba chi-cuadrado.</p>
+<div id="post-prueba-15" class="section level4">
+<h4>Post-prueba:</h4>
+</div>
+<div id="clasificación-de-las-respuestas-27" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 8 respuestas.
+<ul>
+<li>“Prueba chi-cuadrado” (8 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas:</strong> 12 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>“Análisis de regresión” (7 respuestas).<br />
+</li>
+<li>“ANOVA” (1 respuesta).<br />
+</li>
+<li>“Prueba t” (4 respuestas).</li>
+</ol>
+</div>
+</div>
+<div id="conclusión-1" class="section level3">
+<h3><strong>Conclusión:</strong></h3>
+<p>Ocho de las respuestas identificaron correctamente que la
+<strong>prueba chi-cuadrado</strong> es la adecuada para determinar si
+existe una asociación entre dos variables categóricas. Sin embargo, la
+mayoría de las respuestas fueron incorrectas, siendo el error más
+frecuente el uso del <strong>análisis de regresión</strong> (7
+respuestas). Esto refleja una confusión moderada sobre las aplicaciones
+de las pruebas estadísticas en este contexto. Se recomienda reforzar el
+conocimiento sobre las pruebas estadísticas específicas para variables
+categóricas, como la prueba chi-cuadrado, y aclarar las diferencias con
+pruebas como la regresión, ANOVA y prueba t.</p>
+<p><strong>TABLA 16.</strong>. Clasificación de las respuestas a la
+pregunta <em>“Seleccionar la prueba correspondiente al tipo de pregunta
+o planteamiento de: ¿Existe una asociación entre dos variables
+categóricas?”</em>, en la pre-prueba y post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>4 (20)</td>
+<td>8 (40)</td>
+</tr>
+<tr class="even">
+<td>Incorrectas</td>
+<td>13 (65)</td>
+<td>12 (60)</td>
+</tr>
+<tr class="odd">
+<td>No respondió</td>
+<td>3 (15)</td>
+<td>0 (0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+<div id="item-17.-qué-es-el-valor-p-p-value" class="section level3">
+<h3>ITEM 17. ¿Qué es el valor p (‘p-value’)?</h3>
+<div id="criterios-de-evaluación-14" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<p>No se incluyó una respuesta totalmente correcta; la respuesta
+aceptada como correcta fue: “La probabilidad de cometer un error”,
+aunque no es una definición completa del valor p. </p>
+<p>Una respuesta correcta sería: <strong>Probabilidad de observar un
+resultado igual o más extremo que el obtenido en los datos, asumiendo
+que la hipótesis nula es verdadera.</strong></p>
+</div>
+<div id="pre-prueba-16" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-28" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 3 respuestas.
+<ul>
+<li>“La probabilidad de cometer un error” (3 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas:</strong> 17 respuestas.
+<ul>
+<li>“La probabilidad de aceptar mi hipótesis” (11 respuestas).</li>
+<li>“La proporción de resultados positivos” (4 respuestas.</li>
+<li>“La proporción de casos negativos” (2 respuestas).</li>
+</ul></li>
+</ul>
+</div>
+<div id="post-prueba-16" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-29" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><strong>Correctas:</strong> 8 respuestas.
+<ul>
+<li>“La probabilidad de cometer un error” (8 respuestas).</li>
+</ul></li>
+<li><strong>Incorrectas:</strong> 12 respuestas.
+<ul>
+<li>“La probabilidad de aceptar mi hipótesis” (10 respuestas).</li>
+<li>“La proporción de resultados positivos” (2 respuestas).</li>
+</ul></li>
+</ul>
+<p><strong>TABLA 17.</strong> Clasificación de las respuestas a la
+pregunta <em>“¿Qué es el valor p (‘p-value’)?”</em>, en la pre-prueba y
+post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>3 (15)</td>
+<td>8 (40)</td>
+</tr>
+<tr class="even">
+<td>Incorrectas</td>
+<td>17 (85)</td>
+<td>12 (60)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div
+id="item-18.-qué-pasos-principales-tomarías-para-desarrollar-un-proyecto-de-análisis-de-datos-en-r"
+class="section level3">
+<h3>ITEM 18. ¿Qué pasos principales tomarías para desarrollar un
+proyecto de análisis de datos en R?</h3>
+<div id="criterios-de-evaluación-15" class="section level4">
+<h4>Criterios de evaluación:</h4>
+<p>Un flujo general para desarrollar un proyecto de análisis de datos en
+R incluye los siguientes pasos principales:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Definir el objetivo del análisis:</strong>
+<ul>
+<li>Identificar las preguntas de investigación o los problemas que se
+quieren resolver.</li>
+</ul></li>
+<li><strong>Obtener y explorar los datos:</strong>
+<ul>
+<li>Recolectar, importar y realizar una exploración inicial de los
+datos.</li>
+</ul></li>
+<li><strong>Preparar los datos:</strong>
+<ul>
+<li>Limpiar, transformar y organizar los datos para el análisis.</li>
+</ul></li>
+<li><strong>Seleccionar las técnicas o métodos de análisis:</strong>
+<ul>
+<li>Escoger las pruebas estadísticas, modelos o visualizaciones
+adecuados para el objetivo.</li>
+</ul></li>
+<li><strong>Realizar el análisis:</strong>
+<ul>
+<li>Aplicar métodos estadísticos o modelos y generar resultados.</li>
+</ul></li>
+<li><strong>Interpretar y comunicar los resultados:</strong>
+<ul>
+<li>Crear visualizaciones, reportes o conclusiones basadas en los
+hallazgos.</li>
+</ul></li>
+</ol>
+</div>
+<div id="pre-prueba-17" class="section level4">
+<h4>Pre-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-30" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<ul>
+<li><p><strong>Correctas:</strong> 1 respuesta. -“Buena recolección de
+data y escoger adecuadamente la prueba según lo que se espera
+evaluar.”** (1 respuesta).</p></li>
+<li><p><strong>Aceptables:</strong> 4 respuestas.</p></li>
+</ul>
+<ol style="list-style-type: decimal">
+<li><strong>“Obtener los datos”</strong> (1 respuesta).<br />
+</li>
+<li><strong>“Escoger las variables, medir las variables, establecer
+relación”</strong> (1 respuesta).<br />
+</li>
+<li><strong>“Organizar los datos, identificar los datos y utilizar el
+método gráfico que más se ajuste a los datos.”</strong> (1
+respuesta).<br />
+</li>
+<li><strong>“Organizar los datos antes de usar el programa”</strong> (1
+respuesta).</li>
+</ol>
+<ul>
+<li><strong>Incorrectas:</strong> 4 respuestas.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li><strong>“No sé” / “Ni idea” / “N/A”</strong> (3 respuestas).<br />
+</li>
+<li><strong>“No conozco sobre el tema”</strong> (1 respuesta).</li>
+</ol>
+<p><strong>Conclusión:</strong></p>
+<p>El <strong>12.5%</strong> de las respuestas fueron correctas,
+mientras que un <strong>50%</strong> fueron aceptables, indicando que
+algunos participantes tienen una comprensión parcial del proceso de
+análisis de datos en R. Sin embargo, un <strong>37.5%</strong> no
+proporcionó respuestas útiles, lo que muestra una falta de conocimiento
+o confianza en el tema. Se recomienda reforzar los conceptos clave del
+flujo de trabajo en análisis de datos, enfatizando la importancia de
+cada paso, desde la obtención de datos hasta la interpretación de
+resultados.</p>
+</div>
+<div id="post-prueba-17" class="section level4">
+<h4>Post-prueba</h4>
+</div>
+<div id="clasificación-de-las-respuestas-31" class="section level4">
+<h4>Clasificación de las respuestas:</h4>
+<p><strong>Correctas:</strong> 10 respuestas. - Respuestas completas y
+alineadas con el flujo general del análisis de datos: 10 respuestas
+(55.5%).</p>
+<p><strong>Aceptables:</strong> 8 respuestas. - Respuestas parciales que
+mencionan algunos pasos pero carecen de detalles importantes: - 8
+respuestas (44.5%).</p>
+<p><strong>Incorrectas:</strong> - En este caso, no hubo respuestas
+completamente incorrectas.</p>
+<p><strong>Conclusión:</strong></p>
+<p>La mayoría de las respuestas (55.5%) fueron correctas, mostrando un
+buen entendimiento del flujo general para desarrollar un proyecto de
+análisis de datos en R. Sin embargo, aún hay un 44.5% de respuestas que
+fueron aceptables pero incompletas, lo que sugiere que algunos
+participantes tienen un conocimiento parcial del tema. Se recomienda
+reforzar la importancia de cada paso del análisis, especialmente la
+preparación de datos y la interpretación de resultados.</p>
+<p><strong>TABLA 18.</strong>. Clasificación de las respuestas a la
+pregunta <em>“¿Qué pasos principales tomarías para desarrollar un
+proyecto de análisis de datos en R?”</em>, en la pre-prueba y
+post-prueba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Pre-prueba</th>
+<th>Post-prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctas</td>
+<td>1 (5)</td>
+<td>10 (50)</td>
+</tr>
+<tr class="even">
+<td>Aceptables</td>
+<td>4 (20)</td>
+<td>8 (40)</td>
+</tr>
+<tr class="odd">
+<td>Incorrectas</td>
+<td>4 (20)</td>
+<td>0 (0)</td>
+</tr>
+<tr class="even">
+<td>No respondió</td>
+<td>11 (55)</td>
+<td>2 (10)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="D. S. Fernández del Viso" />
+
+<meta name="date" content="2026-06-09" />
+
+<title>Guía del Taller Día 1</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Taller R Webbook</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Inicio</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Guía del Taller Día 1</h1>
+<h4 class="author">D. S. Fernández del Viso</h4>
+<h4 class="date">2026-06-09</h4>
+
+</div>
+
+
+<div id="taller-r-upr-aguadilla---día-1" class="section level2">
+<h2>Taller R UPR-Aguadilla - Día 1</h2>
+<p>Esta guía es un resumen de las etapas a seguir cada día en el taller
+de R que se llevará a cabo en la UPR-Aguadilla.</p>
+</div>
+<div id="agenda-del-taller" class="section level2">
+<h2>Agenda del Taller</h2>
+<ul>
+<li>DÍA 1. R Studio, Formatos de Archivos, Datos y Objetos en R</li>
+<li>DÍA 2. Estadísticas Descriptivas y Visualización de Datos</li>
+<li>DÍA 3. Inferencias y Pruebas de Hipótesis</li>
+<li>DÍA 4. Proyectos</li>
+</ul>
+<p>En este enlace puedes encontrar la agenda detallada del taller:</p>
+<p><a
+href="https://docs.google.com/document/d/15xtmZBXJik_7kMdL3uNiIHy8LV0Gfukk25VGcpiVE_c/edit?usp=sharing">Agenda
+del Taller</a></p>
+</div>
+<div id="objetivos" class="section level2">
+<h2>Objetivos</h2>
+<p>En este enlace puedes encontrar los objetivos de aprendizaje del
+taller:</p>
+<p><a
+href="https://docs.google.com/document/d/1PWnV78R6qgrT73ZbmB8As-1DhQJl5oxRIRYkyCbwYqs/edit?usp=sharing">Objetivos
+del Taller</a></p>
+<p>Un objetivo no escrito, es que puedas tener la experiencia de
+utilizar un paradigma de trabajo basado en utilizar un lenguaje de
+programación para lograr tus objetivos de análisis de datos
+comunicándote con tu computadora de manera efectiva y no solo
+respondiendo a lo que te requiere una aplicación predefinida y
+limitada.</p>
+</div>
+<div id="instalación-de-r-y-r-studio" class="section level2">
+<h2>Instalación de R y R Studio</h2>
+<p>Para instalar R y R Studio en tu computadora, sigue las instrucciones
+en el siguiente enlace:</p>
+<ul>
+<li><a href="https://posit.co/download/rstudio-desktop/">Instalación de
+R y RStudio</a></li>
+</ul>
+</div>
+<div id="directorio-de-trabajo" class="section level2">
+<h2>Directorio de Trabajo</h2>
+<p>Para este taller, debes crear un directorio de trabajo en tu
+computadora. En este directorio, puedes guardar todos los archivos que
+crees durante el taller incluyendo los proyectos.</p>
+<ol style="list-style-type: decimal">
+<li><p>Crea una carpeta en tu computadora con el nombre
+<strong>tallerUPRAg</strong>.</p></li>
+<li><p>Ir al menú <strong>Tools</strong> en R Studio, seleccionar
+<strong>Global Options</strong>, y en la pestaña
+<strong>General</strong>, en <strong>Default working directory</strong>
+seleccionar <strong>Browse</strong> y buscar la carpeta.</p></li>
+<li><p>Guardar los cambios (<strong>Apply</strong> y
+<strong>OK</strong>).</p></li>
+</ol>
+</div>
+<div id="ventanas-de-r-studio" class="section level2">
+<h2>Ventanas de R Studio</h2>
+<p>En R Studio, hay cuatro ventanas principales:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Script</strong>: Para escribir y guardar código en
+diferentes tipos de archivos.</li>
+<li><strong>Console</strong>: Para ejecutar código en línea.</li>
+<li><strong>Environment</strong>: Para ver los objetos en memoria.</li>
+<li><strong>Files, Plots, Packages, Help</strong>: Para ver archivos,
+gráficos, paquetes y ayuda.</li>
+</ol>
+<p>Vamos a revisar de manera general cada ventana, y durante el taller
+vamos a trabajar con cada una de ellas de manera más detallada.</p>
+</div>
+<div id="tipos-de-archivos" class="section level2">
+<h2>Tipos de Archivos</h2>
+<p>En R, puedes escribir y editar códigos en diferentes tipos de
+archivos:</p>
+<ol style="list-style-type: decimal">
+<li><strong>R Script</strong>: Archivo con extensión <code>.R</code>
+para escribir y guardar código.</li>
+<li><strong>R Markdown</strong>: Archivo con extensión <code>.Rmd</code>
+para escribir y guardar código y texto.</li>
+<li><strong>Quarto Document</strong>: Archivo con extensión
+<code>.qmd</code> para escribir y guardar código y texto.</li>
+</ol>
+</div>
+<div id="introducción-a-r-markdown" class="section level2">
+<h2>Introducción a R Markdown</h2>
+<p>R Markdown es una herramienta que combina texto y código en un solo
+documento. Puedes usar R Markdown para crear informes, presentaciones,
+libros y páginas web.</p>
+<p>Con el archivo <code>rmarkdown.Rmd</code>, vamos a prácticar cómo
+escribir texto, insertar códigos y ejecutar códigos.</p>
+<p>Además vamos a producir un archivo de presentación en Word o
+PowerPoint, usando el botón <strong>Knit</strong> y seleccionar
+<strong>Word</strong> o <strong>PowerPoint</strong>, o modificar el YAML
+header para seleccionar el formato de salida, escribiendo
+<code>output: word_document</code> o
+<code>output: powerpoint_presentation</code>.</p>
+</div>
+<div id="objetos-en-r" class="section level2">
+<h2>Objetos en R</h2>
+<p>R es un lenguaje orientado a objetos (OOL) y puedes trabajar con
+diferentes tipos de objetos (estructuras de datos, p. ej.) y asignarlos
+a un nombre.</p>
+<p>Para asignar un objeto a un nombre, usamos el operador de asignación
+<code>&lt;-</code>. Por ejemplo:</p>
+<pre class="r"><code>x &lt;- 5</code></pre>
+<p>Para crear el operador de asignación <code>&lt;-</code>, puedes usar
+la combinación de teclas <code>Alt</code> + <code>-</code> en tu teclado
+Windows o <code>Option</code> + <code>-</code> en tu teclado Mac.</p>
+<p>NOTA: puedes usar el signo de igual <code>=</code> como operador de
+asignación, pero es menos común en R.</p>
+</div>
+<div id="tipos-de-datos-en-r" class="section level2">
+<h2>Tipos de Datos en R</h2>
+<p>En R, puedes trabajar con diferentes tipos de datos o elementos.
+Algunos de los tipos de datos más comunes son:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Numéricos</strong>: Números reales.</li>
+<li><strong>Enteros</strong>: Números enteros.</li>
+<li><strong>Lógicos</strong>: Valores <code>TRUE</code> o
+<code>FALSE</code>.</li>
+<li><strong>Caracteres</strong>: Texto.</li>
+<li><strong>Factores</strong>: Categorías.</li>
+<li><strong>Fecha y Hora</strong>: Fechas y horas.</li>
+</ol>
+</div>
+<div id="estructuras-de-datos-en-r" class="section level2">
+<h2>Estructuras de Datos en R</h2>
+<p>En R, puedes utilizar diferentes estructuras de datos y trabajarlos
+como objetos. Algunas de las estructuras de datos más comunes son:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Variables</strong>: Almacenan un valor o un objeto
+simple.</li>
+<li><strong>Vector</strong>: Secuencia de elementos del mismo tipo.</li>
+<li><strong>Matriz</strong>: Arreglo bidimensional de elementos del
+mismo tipo.</li>
+<li><strong>Lista</strong>: Colección de objetos de diferentes
+tipos.</li>
+<li><strong>Data Frame</strong>: Tabla de datos con filas y
+columnas.</li>
+<li><strong>Tibble</strong>: Versión moderna de un data frame.</li>
+</ol>
+<p>Una gráfica o los resultados de un análisis estadístico también son
+estructuras de datos que se pueden asignar a un nombre de objeto.</p>
+</div>
+<div id="operaciones-básicas-con-objetos-de-r" class="section level2">
+<h2>Operaciones Básicas con Objetos de R</h2>
+<p>En R, puedes realizar operaciones básicas con objetos, como asignar
+un valor a un objeto, realizar cálculos, modificar un objeto, eliminar
+elementos, entre otros.</p>
+<p>Para realizar operaciones básicas con objetos, puedes usar los
+siguientes operadores:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Asignación</strong>: <code>&lt;-</code> o <code>=</code>.
+Para asignar un valor a un objeto.</li>
+<li><strong>Aritméticos</strong>: <code>+</code>, <code>-</code>,
+<code>*</code>, <code>/</code>, <code>^</code>. <code>sqrt()</code>,
+<code>log()</code>, <code>exp()</code>, <code>abs()</code>,
+<code>max()</code>, <code>min()</code>, <code>round()</code>,
+<code>trunc()</code>.</li>
+<li><strong>Comparación</strong>: <code>==</code>, <code>!=</code>,
+<code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>,
+<code>&lt;=</code>.</li>
+<li><strong>Lógicos</strong>: <code>&amp;</code> (AND), <code>|</code>
+(OR), <code>!</code> (NOT).<br />
+</li>
+<li><strong>Concatenación</strong>: <code>c()</code>. Para combinar
+elementos en un vector.</li>
+<li><strong>Indexación</strong>: <code>[]</code>. Para acceder a
+elementos de un vector, matriz o lista, y extraerlos o
+modificarlos.</li>
+</ol>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
